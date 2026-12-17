@@ -102,23 +102,23 @@
     }
 
     /* Hero: name (left) and avatar (right) side by side. Plain CSS so it never depends on Tailwind. */
-    #heroWrap { position: relative; width: 100%; height: 540px; }
+    #heroWrap { position: relative; width: 100%; height: 590px; }
     #footslogCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-    .hero-row { position: absolute; inset: 0; max-width: 78rem; margin: 0 auto; padding: 0 1.5rem;
-      display: flex; flex-direction: row; align-items: center; gap: 5rem; pointer-events: none; }
-    #avatarSlot { flex: 5 1 0; min-width: 0; height: 100%; order: 2; }
-    #nameSlot { flex: 7 1 0; min-width: 0; order: 1; display: flex; flex-direction: column; justify-content: center; }
+    .hero-row { position: absolute; inset: 0; max-width: 78rem; margin: 0 auto; padding: 0 5rem 0 1.5rem;
+      display: flex; flex-direction: row; align-items: center; gap: 2rem; pointer-events: none; }
+    #avatarSlot { flex: 6 1 0; min-width: 0; height: 100%; order: 2; }
+    #nameSlot { flex: 6 1 0; min-width: 0; order: 1; display: flex; flex-direction: column; justify-content: center; }
     #nameBlock { width: 100%; }
     #heroNameDisplay { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
     .hero-tagline, .hero-sub { width: fit-content; margin: 0; background: rgba(247, 246, 242, 0.88);
       font-family: 'JetBrains Mono', monospace; text-transform: uppercase; color: #14285D; padding: 3px 8px; }
     .hero-tagline { margin-top: 22px; font-weight: 800; font-size: 1rem; letter-spacing: 0.18em; }
     .hero-sub { margin-top: 8px; font-weight: 500; font-size: 0.74rem; letter-spacing: 0.14em; color: #334155; }
-    @media (max-width: 1023px) { #heroWrap { height: 500px; } .hero-row { gap: 2.5rem; } }
+    @media (max-width: 1023px) { #heroWrap { height: 540px; } .hero-row { gap: 1.5rem; padding: 0 4.5rem 0 1.5rem; } }
     @media (max-width: 767px) {
-      #heroWrap { height: 860px; }
-      .hero-row { flex-direction: column; gap: 0.5rem; padding-top: 0.5rem; align-items: stretch; }
-      #avatarSlot { flex: none; width: 100%; height: 440px; order: 0; }
+      #heroWrap { height: 820px; }
+      .hero-row { flex-direction: column; gap: 0.5rem; padding: 0.5rem 1.5rem 0; align-items: stretch; }
+      #avatarSlot { flex: none; width: 100%; height: 410px; order: 0; }
       #nameSlot { flex: none; width: 100%; }
     }
 
@@ -912,7 +912,6 @@
       </div>
 
       <form id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="mt-5 space-y-4 text-xs">
-        <input type="hidden" name="form-name" value="contact" />
         <p class="hidden"><label>Don’t fill this out: <input name="bot-field" /></label></p>
         <div>
           <label for="senderName" class="block font-bold text-[#14285D] uppercase mb-1">Your Name / Organization</label>
@@ -1452,7 +1451,9 @@
       // -------------------------------------------------------------------
       // Procedural, shaded portrait -> quantised onto the page's PIX-pitch tile grid.
       function buildPortraitFrames(rows, PIX) {
-        const VW = 410, VH = 480, cx = 250, BOT = 580, OX = 45, OY = 50;
+        // Canvas is wide enough for the full shoulders and for the waving arm.
+        const VW = 580, VH = 520, cx = 250, BOT = 600, OX = -40, OY = 66;
+        const WAVE_FRAMES = 8;
         const cols = Math.round(rows * VW / VH);
         const TAU = Math.PI * 2;
 
@@ -1501,12 +1502,12 @@
             g.bezierCurveTo(cx - 66, 396, cx - 104, 318, cx - 106, 238);
             g.closePath();
           };
-          // thick swept fringe with a stylised zig-zag edge
+          // thick swept fringe with a clean, balanced crown silhouette
           const hair = () => {
             g.beginPath();
             g.moveTo(cx - 112, 262);
-            g.bezierCurveTo(cx - 130, 160, cx - 96, 86, cx - 6, 82);
-            g.bezierCurveTo(cx + 88, 78, cx + 134, 132, cx + 112, 258);
+            g.bezierCurveTo(cx - 126, 162, cx - 94, 86, cx, 82);
+            g.bezierCurveTo(cx + 94, 86, cx + 126, 162, cx + 112, 262);
             g.lineTo(cx + 102, 292);
             g.lineTo(cx + 98, 238);
             [[88, 166], [70, 180], [50, 150], [30, 174], [8, 146], [-14, 176], [-38, 152], [-60, 178], [-84, 164], [-98, 226]]
@@ -1689,8 +1690,8 @@
           lensL(); g.stroke(); lensR(); g.stroke();
           g.beginPath(); g.moveTo(cx - 10, ey - 8); g.quadraticCurveTo(cx, ey - 18, cx + 10, ey - 8); g.stroke();
           g.lineWidth = 7;
-          g.beginPath(); g.moveTo(cx - 92, ey - 14); g.lineTo(cx - 122, ey - 8); g.stroke();
-          g.beginPath(); g.moveTo(cx + 92, ey - 14); g.lineTo(cx + 122, ey - 8); g.stroke();
+          g.beginPath(); g.moveTo(cx - 92, ey - 14); g.lineTo(cx - 108, ey - 10); g.stroke();
+          g.beginPath(); g.moveTo(cx + 92, ey - 14); g.lineTo(cx + 108, ey - 10); g.stroke();
 
           // headphone cups resting on the chest (in front of the hoodie)
           [-1, 1].forEach(s => {
@@ -1705,17 +1706,26 @@
             g.restore();
           });
 
-          // raised waving hand (hover frames)
+          // raised waving arm: forearm swings from the elbow, hand flicks from the wrist
           if (pose > 0) {
-            g.strokeStyle = NAVY; g.lineWidth = 66; g.lineJoin = 'round'; g.lineCap = 'round';
-            g.beginPath(); g.moveTo(cx + 130, 470); g.lineTo(cx + 192, 545); g.lineTo(cx + 168, 424); g.stroke();
-            g.strokeStyle = '#2f56d6'; g.lineWidth = 56;
-            g.beginPath(); g.moveTo(cx + 130, 470); g.lineTo(cx + 192, 545); g.lineTo(cx + 168, 424); g.stroke();
-            g.strokeStyle = '#14285D'; g.lineWidth = 60; g.lineCap = 'butt';
-            g.beginPath(); g.moveTo(cx + 168, 428); g.lineTo(cx + 168, 412); g.stroke();
+            const ph = (pose - 1) / WAVE_FRAMES * TAU;
+            const fa = 0.10 + Math.sin(ph) * 0.20;        // forearm swing around the elbow
+            const wa = fa + Math.sin(ph - 1.0) * 0.25;    // wrist lags behind the forearm
+            const S = [cx + 150, 470], E = [cx + 195, 552], L = 165;
+            const Wr = [E[0] + Math.sin(fa) * L, E[1] - Math.cos(fa) * L];
+            const arm = () => { g.beginPath(); g.moveTo(S[0], S[1]); g.lineTo(E[0], E[1]); g.lineTo(Wr[0], Wr[1]); g.stroke(); };
+            g.lineJoin = 'round'; g.lineCap = 'round';
+            g.strokeStyle = NAVY; g.lineWidth = 66; arm();
+            g.strokeStyle = '#2f56d6'; g.lineWidth = 56; arm();
+            // cuff
+            g.save(); g.translate(Wr[0], Wr[1]); g.rotate(wa * 0.5);
+            g.strokeStyle = '#14285D'; g.lineWidth = 62; g.lineCap = 'butt';
+            g.beginPath(); g.moveTo(0, 10); g.lineTo(0, -6); g.stroke();
+            g.restore();
+            // hand
             g.save();
-            g.translate(cx + 168, 406);
-            g.rotate(pose === 1 ? -0.22 : 0.26);
+            g.translate(Wr[0], Wr[1] - 6);
+            g.rotate(wa);
             g.lineWidth = 5; g.strokeStyle = OUT;
             [[-24, -58, -0.20, 26], [-8, -72, -0.05, 30], [10, -72, 0.05, 29], [26, -58, 0.20, 25]].forEach(f => {
               g.save(); g.translate(f[0], f[1]); g.rotate(f[2]);
@@ -1746,31 +1756,58 @@
           return out;
         }
 
-        const frames = [0, 1, 2].map(pose => {
+        // frame 0 = neutral, frames 1..WAVE_FRAMES = smooth wave cycle
+        let revealTiles = null;
+        const frames = Array.from({ length: WAVE_FRAMES + 1 }, (_, p) => p).map(pose => {
           const big = document.createElement('canvas'); big.width = VW; big.height = VH;
           paint(big.getContext('2d'), pose);
           const small = downscale(big, cols, rows);
           const data = small.getContext('2d').getImageData(0, 0, cols, rows).data;
           const tiles = document.createElement('canvas'); tiles.width = cols * PIX; tiles.height = rows * PIX;
           const t = tiles.getContext('2d');
+          const list = pose === 0 ? [] : null;
           for (let r = 0; r < rows; r++) {
             for (let c = 0; c < cols; c++) {
               const i = (r * cols + c) * 4;
               if (data[i + 3] < 120) continue;
+              // fade: from just below the shoulders, tiles drop out (dithered) and dim in steps
+              const yy = OY + (r + 0.5) * VH / rows;
+              const ft = Math.max(0, Math.min(1, (yy - 485) / 105));
+              let fa = 1;
+              if (ft > 0) {
+                const dn = Math.sin((c * 91.7 + r * 47.3) * 12.9898) * 43758.5453;
+                if ((dn - Math.floor(dn)) < ft * 0.85) continue;
+                fa = 1 - 0.2 * Math.floor(ft * 4);
+              }
               const n = Math.sin((c * 12.9898 + r * 78.233) * 43758.5453) * 43758.5453;
               const grain = 1 + ((n - Math.floor(n)) - 0.5) * 0.025;
               const cl = (v) => Math.max(0, Math.min(255, Math.round(((v - 128) * 1.12 + 128) * grain)));
-              t.fillStyle = 'rgb(' + cl(data[i]) + ',' + cl(data[i + 1]) + ',' + cl(data[i + 2]) + ')';
+              const color = 'rgb(' + cl(data[i]) + ',' + cl(data[i + 1]) + ',' + cl(data[i + 2]) + ')';
+              t.fillStyle = color;
+              t.globalAlpha = fa;
               t.fillRect(c * PIX, r * PIX, PIX - 1, PIX - 1);
+              t.globalAlpha = 1;
+              if (list) {
+                const h = hash2D(c, r);
+                const rowBias = 1 - r / Math.max(1, rows - 1);
+                const threshold = Math.min(0.88, rowBias * 0.25 + h * 0.65);
+                list.push({ x: c * PIX, y: r * PIX, color, alpha: fa, threshold });
+              }
             }
           }
+          if (list) revealTiles = list;
           return tiles;
         });
-        return { cols, rows, frames, big: null };
+        return { cols, rows, frames, revealTiles, big: null };
       }
 
 
-      const portrait = { rows: 0, cols: 0, frames: null };
+      const portrait = { rows: 0, cols: 0, frames: null, revealTiles: null };
+      const avatarReveal = {
+        start: 0,
+        duration: 1250,
+        done: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches
+      };
       const HI_BITMAP = ['101011101', '101001001', '111001001', '101001000', '101011101'];
       let avatarSlotEl = null;
 
@@ -1780,16 +1817,18 @@
         const r = avatarSlotEl.getBoundingClientRect();
         if (r.height < 120 || r.width < 120) return;
 
-        // Fit the portrait inside its slot (leave room for the telemetry pill under it)
-        const aspect = 410 / 480;
-        const fitH = r.height - 52;
+        // Fit the portrait inside its slot (leave room for the telemetry pill on mobile)
+        // aspect ratio matches the wider portrait canvas (580 x 520)
+        const aspect = 580 / 520;
+        const fitH = window.innerWidth >= 768 ? r.height - 20 : r.height - 32;
         const fitW = r.width;
-        const rows = Math.max(30, Math.min(70, Math.floor(Math.min(fitH, fitW / aspect) / PIX)));
+        const rows = Math.max(30, Math.min(82, Math.floor(Math.min(fitH, fitW / aspect) / PIX)));
         if (portrait.rows !== rows) {
           const built = buildPortraitFrames(rows, PIX);
           portrait.rows = rows;
           portrait.cols = built.cols;
           portrait.frames = built.frames;
+          portrait.revealTiles = built.revealTiles;
         }
         const w = portrait.cols * PIX, h = rows * PIX;
 
@@ -1798,9 +1837,10 @@
         const ay = Math.round((r.top + window.scrollY + (fitH + 8 - h) / 2) / PIX) * PIX;
 
         // Hit-box used by the mouse handler (cursor ON him => smile + wave, NEAR him => heart)
+        // Hit-box covers the body, not the empty space left for the waving arm.
         humanState.pageCX = ax + w / 2;
         humanState.pageCY = ay + h / 2;
-        humanState.halfW = Math.floor(w * 0.5);
+        humanState.halfW = Math.floor(w * 0.38);
         humanState.halfH = Math.floor(h * 0.5);
         humanState.nearRadius = Math.max(humanState.halfW, humanState.halfH) + 40;
 
@@ -1808,11 +1848,40 @@
         let frame = portrait.frames[0];
         if (humanState.isCursorOnHuman) {
           humanState.waveTick += 1;
-          frame = portrait.frames[(Math.floor(humanState.waveTick / 10) % 2 === 0) ? 1 : 2];
+          frame = portrait.frames[1 + Math.floor(humanState.waveTick / 4) % 8];
         } else {
           humanState.waveTick = 0;
         }
         if (ay > bandBottom || ay + h < bandTop) return;
+
+        if (!avatarReveal.done && !humanState.isCursorOnHuman && portrait.revealTiles) {
+          const now = performance.now();
+          if (!avatarReveal.start) avatarReveal.start = now;
+          const progress = (now - avatarReveal.start) / avatarReveal.duration;
+          if (progress >= 1.0) {
+            avatarReveal.done = true;
+          } else {
+            const tileSize = PIX - 1;
+            const list = portrait.revealTiles;
+            for (let k = 0; k < list.length; k++) {
+              const p = list[k];
+              const age = progress - p.threshold;
+              if (age <= 0) continue;
+              if (age < 0.10) {
+                gCtx.globalAlpha = p.alpha * 0.85;
+                gCtx.fillStyle = age < 0.05 ? '#C7EE7B' : '#4BAAC8';
+              } else {
+                gCtx.globalAlpha = p.alpha;
+                gCtx.fillStyle = p.color;
+              }
+              gCtx.fillRect(ax + p.x, ay + p.y, tileSize, tileSize);
+            }
+            gCtx.globalAlpha = 1.0;
+            return;
+          }
+        } else if (humanState.isCursorOnHuman) {
+          avatarReveal.done = true;
+        }
 
         gCtx.globalAlpha = 1.0;
         gCtx.drawImage(frame, ax, ay);
@@ -2676,7 +2745,9 @@
         btn.disabled = true;
         btn.textContent = 'SENDING...';
         try {
-          const body = new URLSearchParams(new FormData(form)).toString();
+          const fd = new FormData(form);
+          fd.set('form-name', 'contact');
+          const body = new URLSearchParams(fd).toString();
           const res = await fetch('/', {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
