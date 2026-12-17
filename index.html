@@ -1,0 +1,2759 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pranay Reddy Pannala · 2026 Portfolio</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #EFECE6;
+      --bg-paper: #F7F6F2;
+      --ink-navy: #14285D;
+      --ink-dark: #111827;
+      --cta-orange: #DF5A32;
+      --cta-orange-hover: #C84B25;
+      --grid-line: rgba(20, 40, 93, 0.085);
+      --border-hairline: rgba(20, 40, 93, 0.22);
+    }
+
+    * {
+      box-sizing: border-box;
+      image-rendering: pixelated;
+    }
+
+    body {
+      background-color: var(--bg-paper);
+      color: var(--ink-dark);
+      font-family: 'JetBrains Mono', monospace;
+      overflow-x: hidden;
+      margin: 0;
+    }
+
+    .font-mono-code {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .font-pixel {
+      font-family: 'Press Start 2P', monospace;
+    }
+
+    .font-display-block {
+      font-family: 'Anton', sans-serif;
+    }
+
+    /* Page background: plain paper colour. The pixel tiles live in #pixelBg below. */
+    .graph-paper-bg {
+      background-color: var(--bg-paper);
+    }
+
+    /* ---------- Top navigation (plain CSS, independent of Tailwind) ---------- */
+    html { scroll-padding-top: 72px; }
+    .site-nav { position: sticky; top: 0; z-index: 40; background: rgba(247, 246, 242, 0.94); backdrop-filter: blur(3px);
+      border-bottom: 2px solid #14285D; box-shadow: 0 4px 0 rgba(20, 40, 93, 0.10); }
+    .nav-inner { max-width: 80rem; margin: 0 auto; padding: 0 1rem; height: 56px; display: flex; align-items: center; justify-content: center; gap: 2.5rem; }
+    .nav-hidden-status { display: none; }
+    .nav-links { display: flex; align-items: center; gap: 2px; font-family: 'JetBrains Mono', monospace; font-size: 12px; font-weight: 700; letter-spacing: 0.08em; }
+    .nav-link { position: relative; padding: 9px 12px; color: #14285D; text-decoration: none; overflow: hidden; white-space: nowrap; }
+    .nav-link .nn { color: #DF5A32; }
+    .nav-link::before { content: ''; position: absolute; inset: 0; opacity: 0; pointer-events: none;
+      background-image: conic-gradient(#C7EE7B 25%, transparent 0 50%, #56B881 0 75%, transparent 0); background-size: 8px 8px; }
+    .nav-link:hover::before { opacity: 0.30; animation: navShimmer 0.6s steps(2) infinite; }
+    .nav-link::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 3px; height: 4px; background: #DF5A32;
+      transform: scaleX(0); transform-origin: left; transition: transform 0.2s steps(4); }
+    .nav-link.nav-active::after { transform: scaleX(1); }
+    @keyframes navShimmer { from { background-position: 0 0; } to { background-position: 8px 0; } }
+    .nav-right { display: flex; align-items: center; gap: 10px; flex: none; }
+    .nav-cta { padding: 10px 20px; font-size: 12px; }
+    .nav-menu-btn { display: none; position: fixed; top: 10px; right: 12px; z-index: 5; width: 44px; height: 44px; padding: 0;
+      background: #F7F6F2; border: 2px solid #14285D; box-shadow: 3px 3px 0 rgba(20, 40, 93, 0.25); cursor: pointer; pointer-events: auto; }
+    .nav-menu-btn span { position: absolute; left: 10px; width: 20px; height: 3px; background: #14285D;
+      transition: transform 0.25s ease, opacity 0.2s ease, top 0.25s ease; }
+    .nav-menu-btn span:nth-child(1) { top: 11px; }
+    .nav-menu-btn span:nth-child(2) { top: 18px; }
+    .nav-menu-btn span:nth-child(3) { top: 25px; }
+    .nav-menu-btn.is-open span:nth-child(1) { top: 18px; transform: rotate(45deg); background: #DF5A32; }
+    .nav-menu-btn.is-open span:nth-child(2) { opacity: 0; }
+    .nav-menu-btn.is-open span:nth-child(3) { top: 18px; transform: rotate(-45deg); background: #DF5A32; }
+    .nav-menu-btn:hover { border-color: #DF5A32; }
+    .nav-menu { display: none; flex-direction: column; gap: 2px; background: rgba(247, 246, 242, 0.98);
+      border-bottom: 2px solid #14285D; box-shadow: 0 4px 0 rgba(20, 40, 93, 0.10); }
+    .nav-menu .nav-link { font-family: 'JetBrains Mono', monospace; font-size: 14px; font-weight: 700; letter-spacing: 0.08em; padding: 12px 8px; }
+    .nav-menu .nav-link::after { left: 8px; right: auto; width: 40px; }
+    .nav-menu .pixel-btn { margin-top: 10px; padding: 12px 20px; font-size: 13px; }
+    #navProgress { position: absolute; left: 0; bottom: -2px; z-index: 6; height: 4px; width: 0; pointer-events: none;
+      background: repeating-linear-gradient(90deg, #2851C8 0 6px, transparent 6px 7px, #4BAAC8 7px 13px, transparent 13px 14px,
+        #56B881 14px 20px, transparent 20px 21px, #C7EE7B 21px 27px, transparent 27px 28px); }
+    @media (max-width: 880px) {
+      /* No bar on small screens: only a floating hamburger, a slide-down menu and a top progress line */
+      .site-nav { position: fixed; top: 0; left: 0; right: 0; background: none; border: 0; box-shadow: none;
+        backdrop-filter: none; -webkit-backdrop-filter: none; pointer-events: none; }
+      .nav-inner { height: 0; padding: 0; }
+      .nav-links, .nav-right .nav-cta { display: none !important; }
+      .nav-menu-btn { display: block; }
+      .nav-menu { display: flex; position: fixed; top: 0; left: 0; right: 0; z-index: 4; pointer-events: auto;
+        padding: 68px 1rem 18px; transform: translateY(-105%); visibility: hidden;
+        transition: transform 0.3s ease, visibility 0s linear 0.3s; }
+      .nav-menu.open { transform: translateY(0); visibility: visible; transition: transform 0.3s ease, visibility 0s; }
+      #navProgress { position: fixed; top: 0; bottom: auto; left: 0; }
+    }
+
+    /* Hero: name (left) and avatar (right) side by side. Plain CSS so it never depends on Tailwind. */
+    #heroWrap { position: relative; width: 100%; height: 540px; }
+    #footslogCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+    .hero-row { position: absolute; inset: 0; max-width: 78rem; margin: 0 auto; padding: 0 1.5rem;
+      display: flex; flex-direction: row; align-items: center; gap: 5rem; pointer-events: none; }
+    #avatarSlot { flex: 5 1 0; min-width: 0; height: 100%; order: 2; }
+    #nameSlot { flex: 7 1 0; min-width: 0; order: 1; display: flex; flex-direction: column; justify-content: center; }
+    #nameBlock { width: 100%; }
+    #heroNameDisplay { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    .hero-tagline, .hero-sub { width: fit-content; margin: 0; background: rgba(247, 246, 242, 0.88);
+      font-family: 'JetBrains Mono', monospace; text-transform: uppercase; color: #14285D; padding: 3px 8px; }
+    .hero-tagline { margin-top: 22px; font-weight: 800; font-size: 1rem; letter-spacing: 0.18em; }
+    .hero-sub { margin-top: 8px; font-weight: 500; font-size: 0.74rem; letter-spacing: 0.14em; color: #334155; }
+    @media (max-width: 1023px) { #heroWrap { height: 500px; } .hero-row { gap: 2.5rem; } }
+    @media (max-width: 767px) {
+      #heroWrap { height: 860px; }
+      .hero-row { flex-direction: column; gap: 0.5rem; padding-top: 0.5rem; align-items: stretch; }
+      #avatarSlot { flex: none; width: 100%; height: 440px; order: 0; }
+      #nameSlot { flex: none; width: 100%; }
+    }
+
+    /* Whole-page pixel tile field. It is absolutely positioned on the body, so it is
+       exactly as tall as the page and scrolls with the content. Tile pitch is 7px
+       (6px tile + 1px gap) = the pixel size of the Pac-Man sprite. */
+    body { position: relative; }
+    #pixelBg {
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 0;
+    }
+    #globalCursorCanvas { position: absolute; top: 0; left: 0; display: block; }
+    #pixelBg {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='7' height='7' shape-rendering='crispEdges'%3E%3Crect width='6' height='6' fill='%2314285D' fill-opacity='0.07'/%3E%3C/svg%3E");
+      background-size: 7px 7px;
+      background-repeat: repeat;
+      image-rendering: pixelated;
+    }
+
+    /* Outlined Double-Layer Block Typography matching the exact hero header */
+    .footslog-logo-text {
+      font-family: 'Anton', sans-serif;
+      letter-spacing: 0.03em;
+      color: var(--ink-navy);
+      -webkit-text-stroke: 2px var(--ink-navy);
+      paint-order: stroke fill;
+      text-shadow:
+        -3px -3px 0 #EFECE6,
+         3px -3px 0 #EFECE6,
+        -3px  3px 0 #EFECE6,
+         3px  3px 0 #EFECE6,
+        -5px -5px 0 var(--ink-navy),
+         5px -5px 0 var(--ink-navy),
+        -5px  5px 0 var(--ink-navy),
+         5px  5px 0 var(--ink-navy),
+         0px  6px 0 var(--ink-navy);
+    }
+
+    .footslog-year-badge {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 800;
+      color: #EFECE6;
+      -webkit-text-stroke: 3.5px var(--ink-navy);
+      paint-order: stroke fill;
+    }
+
+    /* Stepped 8-bit Pixelated Button with hover pixel-fill */
+    .pixel-btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background-color: var(--cta-orange);
+      color: #FFFFFF;
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      overflow: hidden;
+      transition: transform 0.12s steps(2), background-color 0.12s steps(2);
+      clip-path: polygon(
+        0px 10px,
+        5px 10px,
+        5px 5px,
+        10px 5px,
+        10px 0px,
+        calc(100% - 10px) 0px,
+        calc(100% - 10px) 5px,
+        calc(100% - 5px) 5px,
+        calc(100% - 5px) 10px,
+        100% 10px,
+        100% calc(100% - 10px),
+        calc(100% - 5px) calc(100% - 10px),
+        calc(100% - 5px) calc(100% - 5px),
+        calc(100% - 10px) calc(100% - 5px),
+        calc(100% - 10px) 100%,
+        10px 100%,
+        10px calc(100% - 5px),
+        5px calc(100% - 5px),
+        5px calc(100% - 10px),
+        0px calc(100% - 10px)
+      );
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .pixel-btn:hover {
+      background-color: var(--cta-orange-hover);
+      transform: translateY(-2px);
+    }
+
+    .pixel-btn:active {
+      transform: translateY(1px);
+    }
+
+    .pixel-btn-navy {
+      background-color: var(--ink-navy);
+    }
+    .pixel-btn-navy:hover {
+      background-color: #1f3a82;
+    }
+
+    /* Pixel-stepped green and orange tag pills */
+    .pixel-tag-green {
+      display: inline-block;
+      background-color: #56B881;
+      color: #14285D;
+      font-weight: 700;
+      padding: 6px 12px;
+      clip-path: polygon(
+        0px 4px, 4px 4px, 4px 0px,
+        calc(100% - 4px) 0px, calc(100% - 4px) 4px, 100% 4px,
+        100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%,
+        4px 100%, 4px calc(100% - 4px), 0px calc(100% - 4px)
+      );
+    }
+
+    .pixel-tag-orange {
+      display: inline-block;
+      background-color: #DF5A32;
+      color: #FFFFFF;
+      font-weight: 700;
+      padding: 6px 12px;
+      clip-path: polygon(
+        0px 4px, 4px 4px, 4px 0px,
+        calc(100% - 4px) 0px, calc(100% - 4px) 4px, 100% 4px,
+        100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%,
+        4px 100%, 4px calc(100% - 4px), 0px calc(100% - 4px)
+      );
+    }
+
+    /* Pixelated card borders with transparent/translucent paper so background Pac-Man & cursor show through */
+    .pixel-card {
+      border: 2px solid var(--ink-navy);
+      background: rgba(247, 246, 242, 0.78);
+      box-shadow: 6px 6px 0px rgba(20, 40, 93, 0.16);
+      transition: transform 0.15s steps(2), box-shadow 0.15s steps(2), background-color 0.15s ease;
+    }
+
+    .pixel-card:hover {
+      background: rgba(247, 246, 242, 0.92);
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0px rgba(20, 40, 93, 0.28);
+    }
+
+    /* Spinning gear inside the custom PR monogram */
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .spin-gear {
+      animation: spinSlow 24s steps(60) infinite;
+      transform-origin: center;
+    }
+
+    /* Marquee ribbon animation */
+    @keyframes marqueeScroll {
+      0% { transform: translateX(0%); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .marquee-track {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 26s linear infinite;
+    }
+
+    .marquee-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Progressive scroll reveal for timeline checkpoints */
+    .timeline-step {
+      opacity: 0.25;
+      transform: translateY(16px);
+      transition: opacity 0.45s steps(6), transform 0.45s steps(6);
+    }
+    .timeline-step.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-cream);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: var(--ink-navy);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--cta-orange);
+    }
+  </style>
+</head>
+<body class="graph-paper-bg text-slate-900 selection:bg-[#DF5A32] selection:text-white relative">
+
+  <!-- ===================================================================== -->
+  <!-- UNIFIED FULL-PAGE PIXEL ENGINE CANVAS                                 -->
+  <!-- Renders behind the entire website on a 16px grid:                     -->
+  <!-- 1) Autonomous pixelated Pac-Man + Pellet Trail when cursor is idle    -->
+  <!-- 2) Live Cursor Heatmap Ripple Trail when moving the mouse anywhere    -->
+  <!-- 3) Pixelated Downward Arrow cursor morph in the About section         -->
+  <!-- ===================================================================== -->
+  <div id="pixelBg" class="absolute inset-0 overflow-hidden pointer-events-none z-0" aria-hidden="true">
+    <canvas id="globalCursorCanvas" class="absolute top-0 left-0 block"></canvas>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP STICKY NAVIGATION & INTERACTIVE MODE BAR                          -->
+  <!-- ===================================================================== -->
+  <nav id="topNav" class="site-nav">
+    <div class="nav-inner">
+      <span class="nav-hidden-status" aria-hidden="true">
+        <span id="pacmanStatusDot"></span>
+        <span id="pacmanStatusLabel">IDLE MODE: PIXEL PAC-MAN ACTIVE (STOP MOUSE TO WATCH)</span>
+      </span>
+
+      <div class="nav-links" id="navLinks">
+        <a class="nav-link" href="#about-section" data-nav="about-section"><span class="nn">01.</span>ABOUT</a>
+        <a class="nav-link" href="#projects-section" data-nav="projects-section"><span class="nn">02.</span>PROJECTS</a>
+        <a class="nav-link" href="#guidelines-section" data-nav="guidelines-section"><span class="nn">03.</span>STACK</a>
+        <a class="nav-link" href="#itinerary-section" data-nav="itinerary-section"><span class="nn">04.</span>TIMELINE</a>
+        <a class="nav-link" href="#toolkit-section" data-nav="toolkit-section"><span class="nn">05.</span>CERTIFICATES</a>
+      </div>
+
+      <div class="nav-right">
+        <button id="navContactBtn" type="button" class="pixel-btn nav-cta">CONTACT</button>
+        <button id="navMenuBtn" type="button" class="nav-menu-btn" aria-label="Toggle menu" aria-expanded="false" aria-controls="navMenu"><span></span><span></span><span></span></button>
+      </div>
+    </div>
+
+    <div id="navMenu" class="nav-menu">
+      <a class="nav-link" href="#about-section" data-nav="about-section"><span class="nn">01.</span>ABOUT</a>
+      <a class="nav-link" href="#projects-section" data-nav="projects-section"><span class="nn">02.</span>PROJECTS</a>
+      <a class="nav-link" href="#guidelines-section" data-nav="guidelines-section"><span class="nn">03.</span>STACK</a>
+      <a class="nav-link" href="#itinerary-section" data-nav="itinerary-section"><span class="nn">04.</span>TIMELINE</a>
+      <a class="nav-link" href="#toolkit-section" data-nav="toolkit-section"><span class="nn">05.</span>CERTIFICATES</a>
+      <button id="navMenuContact" type="button" class="pixel-btn">CONTACT</button>
+    </div>
+    <div id="navProgress"></div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- HERO HEADER: NAME + AVATAR SIDE BY SIDE (see hero below)  -->
+  <!-- ===================================================================== -->
+  <!-- Name + avatar now live side by side in the hero below; both are drawn on the background tiles. -->
+
+  <!-- ===================================================================== -->
+  <!-- 2. HERO PIXEL WAVE + IDLE PAC-MAN CHOMPING TRACK                      -->
+  <!--    Exact match to Screenshot 1 & Screenshot 2                         -->
+  <!-- ===================================================================== -->
+  <section class="relative w-full overflow-hidden select-none z-10">
+
+    <!-- Floating Quick-Controls on Right Edge -->
+    <div class="fixed right-3 top-1/2 -translate-y-1/2 z-40 hidden sm:flex flex-col items-center gap-2 bg-[#EFECE6]/95 border-2 border-[#14285D] p-2 shadow-md">
+      <button id="modeToggleBtn" type="button" title="Toggle Cursor Trail vs Always-On Pac-Man" class="w-12 h-11 flex items-center justify-center border border-[#14285D]/30 bg-[#F7F6F2] hover:bg-[#14285D] hover:text-white transition-colors">
+        <span id="modeIcon" class="font-mono-code text-[9px] font-bold leading-tight text-center">AUTO<br>PAC</span>
+      </button>
+      <button id="reseedWaveBtn" type="button" title="Regenerate Pixel Wave & Spawn Pac-Man" class="w-12 h-8 flex items-center justify-center border border-[#14285D]/30 bg-[#F7F6F2] hover:bg-[#DF5A32] hover:text-white font-mono-code text-[10px] font-bold transition-colors">
+        SEED
+      </button>
+    </div>
+
+    <!-- Main Interactive Pixel Wave Canvas -->
+    <div id="heroWrap">
+      <canvas id="footslogCanvas" class="w-full h-full block cursor-crosshair"></canvas>
+
+      <div class="hero-row">
+        <div id="avatarSlot"></div>
+        <div id="nameSlot">
+          <!-- Accessibility heading synced with the customizer -->
+          <h1 id="heroNameDisplay">PRANAY REDDY</h1>
+          <div id="nameBlock" style="height:224px"></div>
+          <p class="hero-tagline">Full-stack · AI</p>
+          <p class="hero-sub">B.E. Computer Engineering · Fr. CRCE · Mumbai</p>
+        </div>
+      </div>
+
+      <!-- Live Grid & Pac-Man Telemetry Pill -->
+      <div class="absolute bottom-3 left-4 sm:left-8 pointer-events-none flex flex-wrap items-center gap-3 bg-[#EFECE6]/90 border border-[#14285D]/40 px-3 py-1.5 font-mono-code text-[11px] text-[#14285D]">
+        <span id="cursorCoordDisplay">GRID [X: 042, Y: 018]</span>
+        <span class="text-[#DF5A32]">|</span>
+        <span id="elevationDisplay">PAC-MAN: CHOMPING PELLETS</span>
+      </div>
+    </div>
+
+    <!-- =================================================================== -->
+    <!-- PIXEL PAC-MAN TRACK + "ABOUT PRANAY REDDY PANNALA"                  -->
+    <!-- Direct 1:1 match to Screenshot 2 where the pixelated blue/green     -->
+    <!-- Pac-Man chomps rightwards along the row of green pixel pellets!     -->
+    <!-- =================================================================== -->
+    <div id="about-section" data-cursor-arrow="true" class="max-w-6xl mx-auto px-4 sm:px-8 pt-2 pb-16 relative">
+
+      <!-- Spacer above ABOUT heading where the cursor/Pac-Man roams freely -->
+      <div class="w-full h-8 mb-2"></div>
+
+      <!-- Large Monospace Section Title ("ABOUT PRANAY REDDY" styled like "ABOUT KORIGAD FORT") -->
+      <div class="text-center">
+        <h2 class="font-mono-code text-3xl sm:text-5xl lg:text-[4.1rem] tracking-[0.18em] font-normal uppercase leading-tight">
+          <span id="aboutTitleHighlight" class="text-black">ABOUT</span>
+        </h2>
+
+        <p id="aboutBioText" class="mt-6 max-w-3xl mx-auto font-mono-code text-sm sm:text-base text-slate-800 leading-relaxed">
+          I'm Pranay, a full-stack and AI engineer in the making from Mumbai. I started with C++ and competitive programming, and that habit of breaking problems down is still how I build. Now I work across the stack: Java and Spring Boot on the backend, React on the front, and AI and IoT on the side, from CodePulse to a robot controlled over MQTT. I like projects where the code meets the real world.
+        </p>
+
+        <!-- Key Resume Stat Pills -->
+        <div class="mt-8 flex flex-wrap justify-center gap-3 font-mono-code text-xs">
+          <div class="px-4 py-2.5 bg-[#EFECE6]/90 border-2 border-[#14285D] text-[#14285D] font-bold">
+            <span class="text-[#DF5A32]">8.61 / 10</span> CGPA · FR. CRCE MUMBAI
+          </div>
+          <div class="px-4 py-2.5 bg-[#EFECE6]/90 border-2 border-[#14285D] text-[#14285D] font-bold">
+            <span class="text-[#2952CC]">100% TOP 1%</span> NPTEL DEEP LEARNING (CV &amp; NLP)
+          </div>
+          <div class="px-4 py-2.5 bg-[#EFECE6]/90 border-2 border-[#14285D] text-[#14285D] font-bold">
+            <span class="text-[#52B788]"><span data-stat="total">416</span> SOLVED</span> LEETCODE, CODEFORCES &amp; CODECHEF
+          </div>
+          <div class="px-4 py-2.5 bg-[#EFECE6]/90 border-2 border-[#14285D] text-[#14285D] font-bold">
+            <span class="text-[#14285D]">95.1% HSC</span> NARAYANA JUNIOR COLLEGE
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. INTERACTIVE PIXEL-ARTWORK PROJECT CARDS                            -->
+  <!--    Every project visual is rendered in chunky 16px pixel blocks that  -->
+  <!--    ripple & dissolve on hover to reveal live system specs!            -->
+  <!-- ===================================================================== -->
+  <section id="projects-section" class="py-16 border-t border-[#14285D]/25 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+
+      <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 gap-4">
+        <div>
+          <div class="font-mono-code text-xs tracking-[0.25em] text-[#DF5A32] uppercase font-bold mb-2">
+            // PIXELATED ARTIFACTS · PRAN-DROID REPOSITORIES
+          </div>
+          <h3 class="font-mono-code text-3xl sm:text-5xl text-[#14285D] font-bold tracking-wider uppercase">
+            FEATURED PROJECTS
+          </h3>
+        </div>
+
+        <!-- Category Filter Buttons -->
+        <div class="flex flex-wrap gap-2 font-mono-code text-xs" id="projectFilters">
+          <button type="button" data-filter="all" class="filter-btn px-3.5 py-2 bg-[#14285D] text-white font-semibold uppercase tracking-wider transition-colors">
+            ALL [3]
+          </button>
+          <button type="button" data-filter="backend" class="filter-btn px-3.5 py-2 bg-[#EFECE6] text-[#14285D] border-2 border-[#14285D] font-semibold uppercase tracking-wider transition-colors">
+            SPRING BOOT &amp; CLOUD
+          </button>
+          <button type="button" data-filter="iot" class="filter-btn px-3.5 py-2 bg-[#EFECE6] text-[#14285D] border-2 border-[#14285D] font-semibold uppercase tracking-wider transition-colors">
+            IOT &amp; EMBEDDED
+          </button>
+          <button type="button" data-filter="ai" class="filter-btn px-3.5 py-2 bg-[#EFECE6] text-[#14285D] border-2 border-[#14285D] font-semibold uppercase tracking-wider transition-colors">
+            AI, RAG &amp; CNN
+          </button>
+        </div>
+      </div>
+
+      <p class="font-mono-code text-xs text-slate-700 mb-6 font-semibold">
+        * HOVER ACROSS ANY PIXELATED CARD ILLUSTRATION TO RIPPLE THE TILES, OR CLICK TO OPEN THE FULL ARCHITECTURE LOG.
+      </p>
+
+      <!-- Projects Grid -->
+      <div id="projectsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Populated dynamically by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. GUIDELINES SECTION: PIXEL MASCOT + GREEN/ORANGE PIXEL TAGS         -->
+  <!-- ===================================================================== -->
+  <section id="guidelines-section" class="py-20 border-t border-[#14285D]/25 bg-[#EFECE6]/50 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+
+      <div class="text-center mb-14">
+        <span class="font-mono-code text-xs tracking-[0.25em] text-[#2952CC] uppercase font-bold">
+          // ENGINEERING FIELD MANUAL
+        </span>
+        <h3 class="font-mono-code text-3xl sm:text-5xl text-[#14285D] font-bold tracking-wider uppercase mt-2">
+          TECHNICAL ARSENAL
+        </h3>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+
+        <!-- Left Column: Tilted Pixelated Polaroid Collage Stack -->
+        <div class="lg:col-span-5 flex flex-col items-center">
+          <div class="relative w-full max-w-md h-[420px] sm:h-[440px]">
+
+            <!-- Polaroid Card 1 -->
+            <div id="polaroid1" class="polaroid-card absolute top-2 left-2 sm:left-4 w-64 sm:w-72 bg-white p-3 pb-6 border-2 border-[#14285D] shadow-lg -rotate-6 transition-all duration-300 hover:rotate-0 hover:z-30 cursor-pointer">
+              <div class="w-full h-44 bg-[#14285D] relative overflow-hidden p-3 flex flex-col justify-between text-white font-mono-code">
+                <div class="flex justify-between items-center text-[10px] text-[#B5E48C]">
+                  <span>IIT PROCTORED // 2026</span>
+                  <span>[TOP 1%]</span>
+                </div>
+                <div class="my-auto text-center">
+                  <div class="text-2xl font-bold tracking-wider text-[#48A9C5]">100% SCORE</div>
+                  <div class="text-[11px] text-slate-200 mt-1">NPTEL: Neural Networks for CV &amp; NLP</div>
+                </div>
+                <div class="grid grid-cols-8 gap-1">
+                  <span class="h-2.5 bg-[#2952CC]"></span>
+                  <span class="h-2.5 bg-[#48A9C5]"></span>
+                  <span class="h-2.5 bg-[#52B788]"></span>
+                  <span class="h-2.5 bg-[#B5E48C]"></span>
+                  <span class="h-2.5 bg-[#DF5A32]"></span>
+                  <span class="h-2.5 bg-[#52B788]"></span>
+                  <span class="h-2.5 bg-[#48A9C5]"></span>
+                  <span class="h-2.5 bg-[#2952CC]"></span>
+                </div>
+              </div>
+              <p class="font-mono-code text-xs text-[#14285D] font-bold mt-3 text-center">
+                01. DEEP LEARNING TOPPER
+              </p>
+            </div>
+
+            <!-- Polaroid Card 2 -->
+            <div id="polaroid2" class="polaroid-card absolute top-16 right-2 sm:right-4 w-64 sm:w-72 bg-white p-3 pb-6 border-2 border-[#14285D] shadow-lg rotate-6 transition-all duration-300 hover:rotate-0 hover:z-30 cursor-pointer">
+              <div class="w-full h-44 bg-[#0F172A] relative overflow-hidden p-3 flex flex-col justify-between text-white font-mono-code">
+                <div class="flex justify-between items-center text-[10px] text-[#DF5A32]">
+                  <span>CODEPULSE // JUDGE0</span>
+                  <span>[90 USERS]</span>
+                </div>
+                <div class="my-auto text-left text-[11px] text-[#B5E48C] space-y-1">
+                  <div>$ docker compose ps</div>
+                  <div class="text-white">spring-api-jwt     Up (healthy)</div>
+                  <div class="text-white">redis-judge-queue  Up (6379)</div>
+                  <div class="text-[#48A9C5]">15+ REST modular endpoints</div>
+                </div>
+                <div class="text-[10px] text-slate-400">JAVA 21 · SPRING BOOT 3 · REDIS</div>
+              </div>
+              <p class="font-mono-code text-xs text-[#14285D] font-bold mt-3 text-center">
+                02. ASYNC CODE EXECUTION
+              </p>
+            </div>
+
+            <!-- Polaroid Card 3 -->
+            <div id="polaroid3" class="polaroid-card absolute bottom-2 left-8 sm:left-12 w-64 sm:w-72 bg-white p-3 pb-6 border-2 border-[#14285D] shadow-lg -rotate-2 transition-all duration-300 hover:rotate-0 hover:z-30 cursor-pointer">
+              <div class="w-full h-44 bg-[#EFECE6] border border-[#14285D]/20 relative overflow-hidden p-3 flex flex-col justify-between font-mono-code">
+                <div class="flex justify-between items-center text-[10px] text-[#14285D]">
+                  <span>DSA &amp; ALGORITHMS</span>
+                  <span>[ACTIVE]</span>
+                </div>
+                <div class="my-auto text-center">
+                  <div class="text-xl font-extrabold text-[#14285D]"><span data-stat="total">416</span> PROBLEMS</div>
+                  <div class="text-[11px] text-slate-700 mt-1"><span data-stat="leetcode">260</span> LeetCode · <span data-stat="codeforces">102</span> CodeForces · <span data-stat="codechef">54</span> CodeChef</div>
+                </div>
+                <div class="flex justify-center gap-1.5">
+                  <span class="px-2 py-0.5 bg-[#14285D] text-white text-[9px]">JAVA / C++</span>
+                  <span class="px-2 py-0.5 bg-[#DF5A32] text-white text-[9px]">OOP &amp; DP</span>
+                </div>
+              </div>
+              <p class="font-mono-code text-xs text-[#14285D] font-bold mt-3 text-center">
+                03. COMPETITIVE PROGRAMMING
+              </p>
+            </div>
+
+          </div>
+          <span class="font-mono-code text-[11px] text-[#14285D]/80 mt-2 font-bold">
+            (CLICK A CARD TO BRING IT TO FRONT · CARD 03 OPENS MY PROFILES)
+          </span>
+        </div>
+
+        <!-- Right Column: Core stack (skills grid) -->
+        <div class="lg:col-span-7">
+        <div class="grid grid-cols-2 border-t-2 border-l-2 border-[#14285D] bg-[#EFECE6]/75">
+
+          <div class="p-5 sm:p-6 border-r-2 border-b-2 border-[#14285D] flex flex-col items-center justify-center text-center group hover:bg-[#14285D] hover:text-white transition-colors">
+            <span class="font-mono-code text-[10px] tracking-widest uppercase text-[#DF5A32] group-hover:text-[#B5E48C]">LANGUAGES // 01</span>
+            <span class="font-display-block text-xl sm:text-2xl tracking-wider mt-1 text-[#14285D] group-hover:text-white">JAVA 21 &amp; C++</span>
+            <span class="font-mono-code text-[11px] opacity-80 mt-1">Python · SQL · JavaScript</span>
+          </div>
+
+          <div class="p-5 sm:p-6 border-r-2 border-b-2 border-[#14285D] flex flex-col items-center justify-center text-center group hover:bg-[#14285D] hover:text-white transition-colors">
+            <span class="font-mono-code text-[10px] tracking-widest uppercase text-[#2952CC] group-hover:text-[#B5E48C]">BACKEND // 02</span>
+            <span class="font-display-block text-xl sm:text-2xl tracking-wider mt-1 text-[#14285D] group-hover:text-white">SPRING BOOT 3</span>
+            <span class="font-mono-code text-[11px] opacity-80 mt-1">Node.js · Flask · REST APIs</span>
+          </div>
+
+          <div class="p-5 sm:p-6 border-r-2 border-b-2 border-[#14285D] flex flex-col items-center justify-center text-center group hover:bg-[#14285D] hover:text-white transition-colors">
+            <span class="font-mono-code text-[10px] tracking-widest uppercase text-[#52B788] group-hover:text-[#B5E48C]">FRONTEND // 03</span>
+            <span class="font-display-block text-xl sm:text-2xl tracking-wider mt-1 text-[#14285D] group-hover:text-white">REACT.JS</span>
+            <span class="font-mono-code text-[11px] opacity-80 mt-1">HTML5 · CSS3 · Tailwind</span>
+          </div>
+
+          <div class="p-5 sm:p-6 border-r-2 border-b-2 border-[#14285D] flex flex-col items-center justify-center text-center group hover:bg-[#14285D] hover:text-white transition-colors">
+            <span class="font-mono-code text-[10px] tracking-widest uppercase text-[#DF5A32] group-hover:text-[#B5E48C]">DATABASES // 04</span>
+            <span class="font-display-block text-xl sm:text-2xl tracking-wider mt-1 text-[#14285D] group-hover:text-white">POSTGRESQL</span>
+            <span class="font-mono-code text-[11px] opacity-80 mt-1">MongoDB · Redis Queues</span>
+          </div>
+
+          <div class="p-5 sm:p-6 border-r-2 border-b-2 border-[#14285D] flex flex-col items-center justify-center text-center group hover:bg-[#14285D] hover:text-white transition-colors">
+            <span class="font-mono-code text-[10px] tracking-widest uppercase text-[#2952CC] group-hover:text-[#B5E48C]">CLOUD &amp; DEVOPS // 05</span>
+            <span class="font-display-block text-xl sm:text-2xl tracking-wider mt-1 text-[#14285D] group-hover:text-white">AWS &amp; DOCKER</span>
+            <span class="font-mono-code text-[11px] opacity-80 mt-1">EC2 · S3 · VPC · RDS · K8s</span>
+          </div>
+
+          <div class="p-5 sm:p-6 border-r-2 border-b-2 border-[#14285D] flex flex-col items-center justify-center text-center group hover:bg-[#14285D] hover:text-white transition-colors">
+            <span class="font-mono-code text-[10px] tracking-widest uppercase text-[#52B788] group-hover:text-[#B5E48C]">DEEP LEARNING // 06</span>
+            <span class="font-display-block text-xl sm:text-2xl tracking-wider mt-1 text-[#14285D] group-hover:text-white">CV, NLP &amp; RAG</span>
+            <span class="font-mono-code text-[11px] opacity-80 mt-1">CNNs · Gemini API · Python</span>
+          </div>
+
+          <div class="p-5 sm:p-6 border-r-2 border-b-2 border-[#14285D] flex flex-col items-center justify-center text-center group hover:bg-[#14285D] hover:text-white transition-colors">
+            <span class="font-mono-code text-[10px] tracking-widest uppercase text-[#DF5A32] group-hover:text-[#B5E48C]">IOT SYSTEMS // 07</span>
+            <span class="font-display-block text-xl sm:text-2xl tracking-wider mt-1 text-[#14285D] group-hover:text-white">ESP32 &amp; MQTT</span>
+            <span class="font-mono-code text-[11px] opacity-80 mt-1">HiveMQ · PCA9685 Servos</span>
+          </div>
+
+          <div class="p-5 sm:p-6 border-r-2 border-b-2 border-[#14285D] flex flex-col items-center justify-center text-center group hover:bg-[#14285D] hover:text-white transition-colors">
+            <span class="font-mono-code text-[10px] tracking-widest uppercase text-[#2952CC] group-hover:text-[#B5E48C]">DEV TOOLS // 08</span>
+            <span class="font-display-block text-xl sm:text-2xl tracking-wider mt-1 text-[#14285D] group-hover:text-white">GIT &amp; K8S</span>
+            <span class="font-mono-code text-[11px] opacity-80 mt-1">GitHub · Kubernetes · Postman</span>
+          </div>
+
+        </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. EDUCATION & INDUSTRY TIMELINE (Dashed Pixel Path Map)              -->
+  <!-- ===================================================================== -->
+  <section id="itinerary-section" class="py-20 border-t border-[#14285D]/25 relative z-10">
+    <div class="max-w-5xl mx-auto px-4 sm:px-8">
+
+      <div class="text-center mb-16">
+        <span class="font-mono-code text-xs tracking-[0.25em] text-[#DF5A32] uppercase font-bold">
+          // ACADEMIC &amp; ENGINEERING ROUTE · 2021 TO 2027
+        </span>
+        <h3 class="font-mono-code text-3xl sm:text-5xl text-[#14285D] font-bold tracking-wider uppercase mt-2">
+          THE ASCENT TIMELINE
+        </h3>
+      </div>
+
+      <div class="relative">
+        <div class="hidden md:block absolute left-1/2 top-4 bottom-4 -translate-x-1/2 w-1 border-l-2 border-dashed border-[#14285D]/50"></div>
+        <div id="timelineContainer" class="space-y-8 relative z-10">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. ANGLED SCROLLING MARQUEE BANNER                                    -->
+  <!-- ===================================================================== -->
+  <div class="py-10 overflow-hidden relative my-4 z-10">
+    <div class="bg-[#14285D] text-[#EFECE6] py-3.5 -rotate-1 border-y-2 border-[#DF5A32] shadow-md">
+      <div class="marquee-track font-mono-code text-sm sm:text-base font-bold tracking-[0.25em] uppercase">
+        <span class="mx-6">★ PRANAY REDDY PANNALA · MUMBAI</span>
+        <span class="mx-6 text-[#B5E48C]">■ JAVA 21 · SPRING BOOT 3 · PYTHON · REACT</span>
+        <span class="mx-6">★ NPTEL DEEP LEARNING TOP 1% (100%)</span>
+        <span class="mx-6 text-[#48A9C5]">■ AWS CLOUD ARCHITECTING · GOOGLE CLOUD · DOCKER &amp; K8S</span>
+        <span class="mx-6">★ PRANAY REDDY PANNALA · MUMBAI</span>
+        <span class="mx-6 text-[#B5E48C]">■ JAVA 21 · SPRING BOOT 3 · PYTHON · REACT</span>
+        <span class="mx-6">★ NPTEL DEEP LEARNING TOP 1% (100%)</span>
+        <span class="mx-6 text-[#48A9C5]">■ AWS CLOUD ARCHITECTING · GOOGLE CLOUD · DOCKER &amp; K8S</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 7. CERTIFICATES SPOTLIGHT                   -->
+  <!-- ===================================================================== -->
+  <section id="toolkit-section" class="py-16 border-t border-[#14285D]/25 relative z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+
+      <div class="text-center mb-12">
+        <span class="font-mono-code text-xs tracking-[0.25em] text-[#2952CC] uppercase font-bold">
+          // VERIFIED &amp; PROCTORED
+        </span>
+        <h3 class="font-mono-code text-3xl sm:text-5xl text-[#14285D] font-bold tracking-wider uppercase mt-2">
+          CERTIFICATES
+        </h3>
+      </div>
+
+      <!-- 4 Certification Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <div class="pixel-card p-6 sm:p-7 border-2 border-[#14285D] flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-block px-2.5 py-1 bg-[#B5E48C]/50 border border-[#52B788] font-mono-code text-[11px] font-bold text-[#14285D] uppercase">
+                SCORE: 100% · TOP 1% TOPPER
+              </span>
+              <span class="font-mono-code text-xs text-slate-600 font-bold">JAN – APR 2026</span>
+            </div>
+            <h4 class="font-mono-code text-xl font-bold text-[#14285D] mt-3">
+              NPTEL: NEURAL NETWORKS FOR CV AND NLP
+            </h4>
+            <p class="font-mono-code text-xs sm:text-sm text-slate-700 mt-2 leading-relaxed">
+              Achieved top honors (100% score, Top 1% Topper) in the IIT-proctored examination, demonstrating strong proficiency in Deep Learning architectures and Convolutional Neural Networks for Computer Vision and NLP.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-[#14285D]/15 flex items-center justify-between font-mono-code text-xs">
+            <span class="font-bold text-[#2952CC]">★ IIT-PROCTORED CERTIFICATION</span>
+            <button type="button" data-project-inspect="2" class="inspect-Trigger text-[#DF5A32] font-bold hover:underline">
+              VIEW AI PROJECT →
+            </button>
+          </div>
+        </div>
+
+        <div class="pixel-card p-6 sm:p-7 border-2 border-[#14285D] flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-block px-2.5 py-1 bg-[#48A9C5]/25 border border-[#48A9C5] font-mono-code text-[11px] font-bold text-[#14285D] uppercase">
+                CREDLY BADGE · 60 HOURS
+              </span>
+              <span class="font-mono-code text-xs text-slate-600 font-bold">APR 2026</span>
+            </div>
+            <h4 class="font-mono-code text-xl font-bold text-[#14285D] mt-3">
+              AWS ACADEMY GRADUATE — CLOUD ARCHITECTING
+            </h4>
+            <p class="font-mono-code text-xs sm:text-sm text-slate-700 mt-2 leading-relaxed">
+              Completed 60 hours of AWS cloud architecting coursework, with hands-on labs on designing and deploying scalable web applications using core AWS services such as EC2, S3, VPC, and RDS.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-[#14285D]/15 flex items-center justify-between font-mono-code text-xs">
+            <span class="font-bold text-[#52B788]">● EC2 · S3 · VPC · RDS</span>
+            <button type="button" data-project-inspect="0" class="inspect-Trigger text-[#DF5A32] font-bold hover:underline">
+              VIEW CLOUD ARCHITECTURE →
+            </button>
+          </div>
+        </div>
+
+        <div class="pixel-card p-6 sm:p-7 border-2 border-[#14285D] flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-block px-2.5 py-1 bg-[#2952CC]/15 border border-[#2952CC] font-mono-code text-[11px] font-bold text-[#14285D] uppercase">
+                CERT ID: 6gE09hGn
+              </span>
+              <span class="font-mono-code text-xs text-slate-600 font-bold">MAR 2026</span>
+            </div>
+            <h4 class="font-mono-code text-xl font-bold text-[#14285D] mt-3">
+              GOOGLE CLOUD CAREER LAUNCHPAD — CLOUD ENGINEER TRACK
+            </h4>
+            <p class="font-mono-code text-xs sm:text-sm text-slate-700 mt-2 leading-relaxed">
+              Completed structured Google Cloud labs on deploying applications and managing scalable cloud infrastructure.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-[#14285D]/15 flex items-center justify-between font-mono-code text-xs">
+            <span class="font-bold text-[#2952CC]">★ GOOGLE CLOUD INFRASTRUCTURE</span>
+            <span class="text-[#14285D] font-bold">VERIFIED</span>
+          </div>
+        </div>
+
+        <div class="pixel-card p-6 sm:p-7 border-2 border-[#14285D] flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="inline-block px-2.5 py-1 bg-[#DF5A32]/15 border border-[#DF5A32] font-mono-code text-[11px] font-bold text-[#14285D] uppercase">
+                DATA ANALYTICS &amp; PYTHON
+              </span>
+              <span class="font-mono-code text-xs text-slate-600 font-bold">JUL 2025</span>
+            </div>
+            <h4 class="font-mono-code text-xl font-bold text-[#14285D] mt-3">
+              IBM SKILLSBUILD: DECODING DATA: INSIGHTS &amp; IMPACT
+            </h4>
+            <p class="font-mono-code text-xs sm:text-sm text-slate-700 mt-2 leading-relaxed">
+              Completed coursework on data analytics, including analyzing datasets and writing data-processing scripts in Python.
+            </p>
+          </div>
+          <div class="mt-5 pt-3 border-t border-[#14285D]/15 flex items-center justify-between font-mono-code text-xs">
+            <span class="font-bold text-[#52B788]">● PYTHON DATA PIPELINES</span>
+            <button type="button" id="copyEmailSpotlightBtn" class="text-[#14285D] font-bold hover:text-[#DF5A32]">
+              COPY EMAIL ADDRESS →
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 8. PIXEL-MATRIX FOOTER (Kept from previous version with Contact Info) -->
+  <!-- ===================================================================== -->
+  <footer id="siteFooter" class="border-t-2 border-[#14285D] bg-[#EFECE6]/90 pt-14 pb-12 relative overflow-hidden z-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8">
+
+      <!-- Pixel-Block Matrix Scrolling Marquee Canvas -->
+      <div class="w-full overflow-hidden border-y border-[#14285D]/20 py-4 bg-[#F7F6F2] mb-10">
+        <canvas id="footerPixelMarquee" height="84" class="w-full h-[68px] sm:h-[84px] block"></canvas>
+      </div>
+
+      <!-- Footer CTA & Links Row -->
+      <div class="flex flex-col md:flex-row items-center justify-between gap-8 pb-10 border-b border-[#14285D]/20">
+        <div>
+          <div class="font-mono-code text-xs text-[#DF5A32] font-bold uppercase tracking-widest">
+            // READY FOR NEXT EXPEDITION
+          </div>
+          <h4 class="font-mono-code text-2xl sm:text-3xl font-bold text-[#14285D] mt-1">
+            LET'S BUILD SOMETHING RESILIENT.
+          </h4>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <button id="footerHireBtn" type="button" class="pixel-btn px-8 py-4 text-xs sm:text-sm">
+            INITIATE TRANSMISSION
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Social & Contact Info Row -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono-code text-xs text-[#14285D]/85">
+        <div class="flex flex-col items-center sm:items-start gap-2">
+          <a href="https://github.com/Pran-droid" target="_blank" rel="noopener noreferrer" class="font-bold hover:text-[#DF5A32] underline">
+            GITHUB.COM/PRAN-DROID
+          </a>
+          <a href="https://linkedin.com/in/pranay-reddy-pannala-845485356" target="_blank" rel="noopener noreferrer" class="font-bold hover:text-[#DF5A32] underline">
+            LINKEDIN / PRANAY-REDDY-PANNALA
+          </a>
+          <a href="mailto:pannalapranay1406@gmail.com" class="font-bold hover:text-[#DF5A32] underline">
+            GMAIL / PANNALAPRANAY1406@GMAIL.COM
+          </a>
+        </div>
+        <div class="flex items-center gap-6">
+          <button id="toggleEditModeBtn" type="button" class="px-2.5 py-1 bg-[#14285D] text-white text-[11px] font-mono-code uppercase tracking-wider hover:bg-[#DF5A32] transition-colors">
+            ✎ Customize Info
+          </button>
+          <button type="button" id="scrollToTopBtn" class="hover:text-[#DF5A32] font-bold uppercase">
+            ↑ BACK TO SUMMIT
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: INLINE PORTFOLIO CUSTOMIZER                                  -->
+  <!-- ===================================================================== -->
+  <div id="editModal" class="fixed inset-0 z-50 hidden bg-[#14285D]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#EFECE6] border-2 border-[#14285D] max-w-lg w-full p-6 sm:p-8 shadow-2xl font-mono-code">
+      <div class="flex items-center justify-between pb-4 border-b border-[#14285D]/20">
+        <h3 class="text-lg font-bold text-[#14285D] uppercase">✎ CUSTOMIZE PORTFOLIO TEXT</h3>
+        <button id="closeEditModalBtn" type="button" class="text-slate-600 hover:text-[#DF5A32] text-xl font-bold px-2">✕</button>
+      </div>
+
+      <form id="customizerForm" class="mt-5 space-y-4 text-xs">
+        <div>
+          <label for="inputHeroName" class="block font-bold text-[#14285D] uppercase mb-1">Header Pixel Name</label>
+          <input id="inputHeroName" type="text" value="PRANAY REDDY" class="w-full px-3 py-2 bg-white border border-[#14285D]/40 focus:border-[#DF5A32] focus:outline-none" />
+        </div>
+
+        <div>
+          <label for="inputFullName" class="block font-bold text-[#14285D] uppercase mb-1">About Section Name</label>
+          <input id="inputFullName" type="text" value="ABOUT" class="w-full px-3 py-2 bg-white border border-[#14285D]/40 focus:border-[#DF5A32] focus:outline-none" />
+        </div>
+
+        <div>
+          <label for="inputBio" class="block font-bold text-[#14285D] uppercase mb-1">About Bio Paragraph</label>
+          <textarea id="inputBio" rows="3" class="w-full px-3 py-2 bg-white border border-[#14285D]/40 focus:border-[#DF5A32] focus:outline-none">I'm Pranay, a full-stack and AI engineer in the making from Mumbai. I started with C++ and competitive programming, and that habit of breaking problems down is still how I build. Now I work across the stack: Java and Spring Boot on the backend, React on the front, and AI and IoT on the side, from CodePulse to a robot controlled over MQTT. I like projects where the code meets the real world.</textarea>
+        </div>
+
+        <div class="pt-3 flex justify-end gap-3">
+          <button type="button" id="cancelEditBtn" class="px-4 py-2 border border-[#14285D]/40 text-[#14285D] hover:bg-white">
+            CANCEL
+          </button>
+          <button type="submit" class="pixel-btn px-6 py-2.5 text-xs">
+            APPLY CHANGES
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: CONTACT / MESSAGE MODAL                                      -->
+  <!-- ===================================================================== -->
+  <div id="contactModal" class="fixed inset-0 z-50 hidden bg-[#14285D]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#EFECE6] border-2 border-[#14285D] max-w-lg w-full p-6 sm:p-8 shadow-2xl font-mono-code">
+      <div class="flex items-center justify-between pb-4 border-b border-[#14285D]/20">
+        <div>
+          <span class="text-[10px] text-[#DF5A32] font-bold uppercase tracking-widest">// DIRECT DISPATCH</span>
+          <h3 class="text-lg font-bold text-[#14285D] uppercase">CONTACT PRANAY REDDY PANNALA</h3>
+        </div>
+        <button id="closeContactModalBtn" type="button" class="text-slate-600 hover:text-[#DF5A32] text-xl font-bold px-2">✕</button>
+      </div>
+
+      <form id="contactForm" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="mt-5 space-y-4 text-xs">
+        <input type="hidden" name="form-name" value="contact" />
+        <p class="hidden"><label>Don’t fill this out: <input name="bot-field" /></label></p>
+        <div>
+          <label for="senderName" class="block font-bold text-[#14285D] uppercase mb-1">Your Name / Organization</label>
+          <input id="senderName" name="name" type="text" required placeholder="e.g. Hiring Team / Engineering Lead" class="w-full px-3 py-2 bg-white border border-[#14285D]/40 focus:border-[#DF5A32] focus:outline-none" />
+        </div>
+        <div>
+          <label for="senderEmail" class="block font-bold text-[#14285D] uppercase mb-1">Reply-To Email</label>
+          <input id="senderEmail" name="email" type="email" required placeholder="you@company.com" class="w-full px-3 py-2 bg-white border border-[#14285D]/40 focus:border-[#DF5A32] focus:outline-none" />
+        </div>
+        <div>
+          <label for="senderMessage" class="block font-bold text-[#14285D] uppercase mb-1">Message</label>
+          <textarea id="senderMessage" name="message" rows="3" required placeholder="Tell me about the software engineering role or project collaboration..." class="w-full px-3 py-2 bg-white border border-[#14285D]/40 focus:border-[#DF5A32] focus:outline-none"></textarea>
+        </div>
+
+        <div class="pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <span class="text-[11px] text-[#52B788] font-bold">● PANNALAPRANAY1406@GMAIL.COM</span>
+          <button type="submit" class="pixel-btn px-6 py-3 text-xs">
+            SEND MESSAGE
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 3: PROJECT ARCHITECTURE DEEP-DIVE DRAWER                        -->
+  <!-- ===================================================================== -->
+  <!-- Competitive programming profiles popup -->
+  <div id="cpModal" class="fixed inset-0 z-50 hidden bg-[#14285D]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#EFECE6] border-2 border-[#14285D] max-w-md w-full p-6 shadow-2xl font-mono-code">
+      <div class="flex items-start justify-between pb-4 border-b border-[#14285D]/20">
+        <div>
+          <span class="text-[10px] text-[#DF5A32] font-bold uppercase tracking-widest">// <span data-stat="total">416</span> PROBLEMS SOLVED</span>
+          <h3 class="text-xl font-bold text-[#14285D] uppercase mt-1">COMPETITIVE PROFILES</h3>
+        </div>
+        <button id="closeCpModalBtn" type="button" class="text-slate-600 hover:text-[#DF5A32] text-xl font-bold px-2" aria-label="Close">✕</button>
+      </div>
+      <div class="mt-5 space-y-3 text-[#14285D]">
+        <a href="#" data-profile="codolio" target="_blank" rel="noopener noreferrer" class="profile-row group flex items-center gap-4 p-3 bg-white border-2 border-[#14285D] hover:bg-[#14285D] hover:text-white transition-colors">
+          <span class="shrink-0 w-10 h-10 bg-white border border-[#14285D]/20 flex items-center justify-center overflow-hidden"><img src="assets/codolio.png" alt="Codolio" class="w-full h-full object-cover scale-150" loading="lazy" /></span>
+          <span class="flex-1 min-w-0">
+            <span class="block font-bold text-sm tracking-wider">CODOLIO</span>
+            <span class="block text-[11px] opacity-70">All-in-one coding profile</span>
+          </span>
+          <span class="text-[#DF5A32] font-bold text-lg group-hover:text-[#B5E48C]">↗</span>
+        </a>
+        <a href="#" data-profile="leetcode" target="_blank" rel="noopener noreferrer" class="profile-row group flex items-center gap-4 p-3 bg-white border-2 border-[#14285D] hover:bg-[#14285D] hover:text-white transition-colors">
+          <span class="shrink-0 w-10 h-10 bg-white border border-[#14285D]/20 flex items-center justify-center overflow-hidden p-1"><img src="assets/LeetCode.png" alt="LeetCode" class="w-full h-full object-contain" loading="lazy" /></span>
+          <span class="flex-1 min-w-0">
+            <span class="block font-bold text-sm tracking-wider">LEETCODE</span>
+            <span class="block text-[11px] opacity-70"><span data-stat="leetcode">260</span> problems solved</span>
+          </span>
+          <span class="text-[#DF5A32] font-bold text-lg group-hover:text-[#B5E48C]">↗</span>
+        </a>
+        <a href="#" data-profile="codechef" target="_blank" rel="noopener noreferrer" class="profile-row group flex items-center gap-4 p-3 bg-white border-2 border-[#14285D] hover:bg-[#14285D] hover:text-white transition-colors">
+          <span class="shrink-0 w-10 h-10 bg-white border border-[#14285D]/20 flex items-center justify-center overflow-hidden p-0.5"><img src="assets/codechef.png" alt="CodeChef" class="w-full h-full object-contain" loading="lazy" /></span>
+          <span class="flex-1 min-w-0">
+            <span class="block font-bold text-sm tracking-wider">CODECHEF</span>
+            <span class="block text-[11px] opacity-70"><span data-stat="codechef">54</span> problems solved</span>
+          </span>
+          <span class="text-[#DF5A32] font-bold text-lg group-hover:text-[#B5E48C]">↗</span>
+        </a>
+        <a href="#" data-profile="codeforces" target="_blank" rel="noopener noreferrer" class="profile-row group flex items-center gap-4 p-3 bg-white border-2 border-[#14285D] hover:bg-[#14285D] hover:text-white transition-colors">
+          <span class="shrink-0 w-10 h-10 bg-white border border-[#14285D]/20 flex items-center justify-center overflow-hidden p-1"><img src="assets/codeforces.png" alt="Codeforces" class="w-full h-full object-contain" loading="lazy" /></span>
+          <span class="flex-1 min-w-0">
+            <span class="block font-bold text-sm tracking-wider">CODEFORCES</span>
+            <span class="block text-[11px] opacity-70"><span data-stat="codeforces">102</span> problems solved</span>
+          </span>
+          <span class="text-[#DF5A32] font-bold text-lg group-hover:text-[#B5E48C]">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div id="projectModal" class="fixed inset-0 z-50 hidden bg-[#14285D]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-[#EFECE6] border-2 border-[#14285D] max-w-2xl w-full p-6 sm:p-8 shadow-2xl font-mono-code">
+      <div class="flex items-start justify-between pb-4 border-b border-[#14285D]/20">
+        <div>
+          <span id="modalProjCategory" class="text-[10px] text-[#DF5A32] font-bold uppercase tracking-widest"></span>
+          <h3 id="modalProjTitle" class="text-xl sm:text-2xl font-bold text-[#14285D] uppercase mt-1"></h3>
+        </div>
+        <button id="closeProjectModalBtn" type="button" class="text-slate-600 hover:text-[#DF5A32] text-xl font-bold px-2">✕</button>
+      </div>
+
+      <p id="modalProjDesc" class="mt-4 text-xs sm:text-sm text-slate-700 leading-relaxed"></p>
+
+      <div class="mt-5 bg-[#F7F6F2] border border-[#14285D]/20 p-4">
+        <div class="text-[11px] font-bold text-[#14285D] uppercase mb-2">KEY ENGINEERING ACHIEVEMENTS:</div>
+        <ul id="modalProjMetrics" class="space-y-1.5 text-xs text-slate-700 list-disc pl-4"></ul>
+      </div>
+
+      <div id="modalProjTags" class="mt-4 flex flex-wrap gap-2"></div>
+
+      <div class="mt-6 pt-4 border-t border-[#14285D]/20 flex justify-between items-center">
+        <a href="https://github.com/Pran-droid" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#2952CC] underline hover:text-[#DF5A32]">
+          VIEW ON GITHUB (PRAN-DROID) ↗
+        </a>
+        <button id="closeProjectModalBtnBottom" type="button" class="pixel-btn px-6 py-2.5 text-xs">
+          CLOSE LOG
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Banner -->
+  <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden bg-[#14285D] text-white border-2 border-[#DF5A32] px-4 py-3 font-mono-code text-xs shadow-xl">
+    <span id="toastMessage">Action completed!</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT:                                                           -->
+  <!-- 1. FULL-PAGE PIXEL ENGINE + IDLE PAC-MAN + CURSOR HEATMAP             -->
+  <!-- 2. DEDICATED SCREENSHOT-2 PAC-MAN CHOMPING TRACK ABOVE "ABOUT"        -->
+  <!-- 3. CHUNKY PIXEL-ART PROJECT CARDS & TIMELINE                          -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      // -------------------------------------------------------------------
+      // 1. TOAST & CLIPBOARD HELPERS
+      // -------------------------------------------------------------------
+      const toastBanner = document.getElementById('toastBanner');
+      const toastMessage = document.getElementById('toastMessage');
+      let toastTimeout = null;
+
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toastBanner.classList.remove('hidden');
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toastBanner.classList.add('hidden');
+        }, 3200);
+      }
+
+      function copyTextToClipboard(text, label) {
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(() => {
+              showToast(label || 'Copied to clipboard: ' + text);
+            }).catch(() => fallbackCopy(text, label));
+          } else {
+            fallbackCopy(text, label);
+          }
+        } catch (e) {
+          fallbackCopy(text, label);
+        }
+      }
+
+      function fallbackCopy(text, label) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); } catch (err) {}
+        document.body.removeChild(ta);
+        showToast(label || 'Copied to clipboard: ' + text);
+      }
+
+      // -------------------------------------------------------------------
+      // 2. FAST 2D NOISE GENERATOR
+      // -------------------------------------------------------------------
+      let seedOffset = 19.84;
+
+      function hash2D(ix, iy) {
+        const n = Math.sin(ix * 127.1 + iy * 311.7 + seedOffset * 74.7) * 43758.5453123;
+        return n - Math.floor(n);
+      }
+
+      function smoothNoise(x, y) {
+        const ix = Math.floor(x);
+        const iy = Math.floor(y);
+        const fx = x - ix;
+        const fy = y - iy;
+        const ux = fx * fx * (3.0 - 2.0 * fx);
+        const uy = fy * fy * (3.0 - 2.0 * fy);
+
+        const a = hash2D(ix, iy);
+        const b = hash2D(ix + 1, iy);
+        const c = hash2D(ix, iy + 1);
+        const d = hash2D(ix + 1, iy + 1);
+
+        return a + (b - a) * ux + (c - a) * uy + (a - b - c + d) * ux * uy;
+      }
+
+      function fbm(x, y) {
+        let v = 0.0;
+        let amp = 0.55;
+        let freq = 1.0;
+        for (let i = 0; i < 3; i++) {
+          v += amp * smoothNoise(x * freq, y * freq);
+          freq *= 2.05;
+          amp *= 0.45;
+        }
+        return v;
+      }
+
+      // -------------------------------------------------------------------
+      // 3. UNIFIED FULL-PAGE PIXEL ENGINE + IDLE PAC-MAN + CURSOR TRAIL
+      //    When the cursor is NOT moving (or when Always-On Pac-Man mode
+      //    is toggled), a pixelated Pac-Man (styled in the exact blue/cyan/
+      //    emerald/lime tile palette from Screenshot 2) roams the page grid
+      //    eating a trail of green pixel pellets!
+      //    When the cursor moves, it excites the grid with a thermal/topo
+      //    ripple trail and morphs into a pixel arrow over About.
+      // -------------------------------------------------------------------
+      const globalCursorCanvas = document.getElementById('globalCursorCanvas');
+      const pixelBgEl = document.getElementById('pixelBg');
+      const gCtx = globalCursorCanvas.getContext('2d');
+      const CELL = 16; // Matches the 16px graph paper grid across the whole site
+      const TILE = 14;
+      const PIX = 7; // Page-wide tile pitch = the size of one Pac-Man pixel (6px tile + 1px gap)
+
+      let gCols = 0;
+      let gRows = 0;
+      let alwaysPacManMode = false; // If true, Pac-Man runs even while moving mouse
+
+      const activeTrailCells = new Map();
+      const clickRipples = [];
+
+      const pointer = {
+        clientX: -9999,
+        clientY: -9999,
+        docX: -9999,
+        docY: -9999,
+        gridX: -1,
+        gridY: -1,
+        inAboutSection: false,
+        lastMoveTime: 0 // Start idle immediately on page load so Pac-Man is visible right away!
+      };
+
+      // Single Small Pixel Pac-Man State (Spawns at the exact spot where the cursor stops moving)
+      const bgPacMan = {
+        active: false,
+        col: 24,
+        row: 22,
+        dirX: 1, // 1: right, -1: left
+        mouthOpen: true,
+        stepTimer: 0,
+        pellets: [] // Array of {c, r, eaten}
+      };
+
+      function defaultSpawnCol() {
+        return Math.floor(gCols * 0.28);
+      }
+      // Default spawn: lower part of whatever is currently on screen, in page rows
+      function defaultSpawnRow() {
+        const row = Math.floor((window.scrollY + window.innerHeight * 0.68) / PIX);
+        return Math.min(Math.max(6, row), Math.max(6, gRows - 6));
+      }
+
+      function spawnPacManAtCursor(startCol, startRow) {
+        bgPacMan.active = true;
+        bgPacMan.col = Math.round(startCol);
+        bgPacMan.row = Math.round(startRow);
+        // Walk toward whichever horizontal side has more room, or default right
+        bgPacMan.dirX = (startCol > gCols * 0.72) ? -1 : 1;
+        bgPacMan.mouthOpen = true;
+        bgPacMan.stepTimer = 0;
+        bgPacMan.pellets = [];
+
+        // One pellet every 7 tiles, starting 9 tiles ahead of Pac-Man
+        const firstPelletCol = bgPacMan.col + bgPacMan.dirX * 9;
+        if (bgPacMan.dirX > 0) {
+          for (let c = firstPelletCol; c < gCols - 2; c += 7) {
+            bgPacMan.pellets.push({ c, r: bgPacMan.row, eaten: false });
+          }
+        } else {
+          for (let c = firstPelletCol; c > 2; c -= 7) {
+            bgPacMan.pellets.push({ c, r: bgPacMan.row, eaten: false });
+          }
+        }
+      }
+
+      // The canvas covers the WHOLE page (not just the viewport) and scrolls with it.
+      function resizeGlobalCanvas() {
+        const w = Math.max(1, pixelBgEl.clientWidth);
+        let h = Math.max(window.innerHeight, pixelBgEl.clientHeight);
+        h = Math.min(h, Math.floor(16000000 / w)); // stay inside browser canvas-area limits
+        if (globalCursorCanvas.width !== w) globalCursorCanvas.width = w;
+        if (globalCursorCanvas.height !== h) globalCursorCanvas.height = h;
+        gCols = Math.ceil(w / PIX);
+        gRows = Math.ceil(h / PIX);
+        if (!bgPacMan.active) {
+          spawnPacManAtCursor(defaultSpawnCol(), defaultSpawnRow());
+        }
+      }
+
+      window.addEventListener('resize', resizeGlobalCanvas);
+      // Page height changes when sections render, fonts load or the window is resized
+      if ('ResizeObserver' in window) { new ResizeObserver(resizeGlobalCanvas).observe(pixelBgEl); }
+      resizeGlobalCanvas();
+
+      const coordDisplay = document.getElementById('cursorCoordDisplay');
+      const elevDisplay = document.getElementById('elevationDisplay');
+      const pacmanStatusDot = document.getElementById('pacmanStatusDot');
+      const pacmanStatusLabel = document.getElementById('pacmanStatusLabel');
+      const aboutSectionEl = document.getElementById('about-section');
+
+      // 9x9 Downward Pixel Arrow Bitmap (when hovering over About section)
+      const ARROW_BITMAP = [
+        [0,0,0,1,1,1,0,0,0],
+        [0,0,0,1,1,1,0,0,0],
+        [0,0,0,1,1,1,0,0,0],
+        [0,0,0,1,1,1,0,0,0],
+        [1,1,0,1,1,1,0,1,1],
+        [0,1,1,1,1,1,1,1,0],
+        [0,0,1,1,1,1,1,0,0],
+        [0,0,0,1,1,1,0,0,0],
+        [0,0,0,0,1,0,0,0,0]
+      ];
+
+      // 9x9 Pixel Heart Bitmap (when cursor is NEAR the male character, but NOT ON him!)
+      const HEART_BITMAP = [
+        [0,1,1,0,0,0,1,1,0],
+        [1,1,1,1,0,1,1,1,1],
+        [1,1,1,1,1,1,1,1,1],
+        [1,1,1,1,1,1,1,1,1],
+        [0,1,1,1,1,1,1,1,0],
+        [0,0,1,1,1,1,1,0,0],
+        [0,0,0,1,1,1,0,0,0],
+        [0,0,0,0,1,0,0,0,0],
+        [0,0,0,0,0,0,0,0,0]
+      ];
+
+      // Track where the pixelated male human character is on screen
+      const humanState = {
+        screenX: 0,
+        screenY: 0,
+        halfW: 68,
+        halfH: 92,
+        nearRadius: 230,
+        isCursorOnHuman: false,
+        isCursorNearHuman: false,
+        waveTick: 0
+      };
+
+      function stampCursorCells(pageX, pageY, inAbout) {
+        const centerCol = Math.floor(pageX / PIX);
+        const centerRow = Math.floor(pageY / PIX);
+
+        // If cursor is directly ON the human, don't draw a cursor trail over him — he waves instead!
+        if (humanState.isCursorOnHuman) {
+          return;
+        }
+
+        // Bitmaps are 9x9 and each bitmap pixel becomes a 2x2 block of background tiles
+        const stampBitmap = (bitmap, heartMode) => {
+          const S = 2;
+          for (let by = 0; by < 9; by++) {
+            for (let bx = 0; bx < 9; bx++) {
+              if (bitmap[by][bx] !== 1) continue;
+              for (let sy = 0; sy < S; sy++) {
+                for (let sx = 0; sx < S; sx++) {
+                  const c = centerCol + (bx - 4) * S + sx;
+                  const r = centerRow + (by - 4) * S + sy;
+                  activeTrailCells.set(c + ',' + r, {
+                    c,
+                    r,
+                    heat: 1.0,
+                    arrowMode: !heartMode,
+                    heartMode: heartMode,
+                    seed: hash2D(c, r)
+                  });
+                }
+              }
+            }
+          }
+        };
+
+        // If cursor is NEAR the human (not on it), cursor animation becomes a Pixel Heart!
+        if (humanState.isCursorNearHuman) {
+          stampBitmap(HEART_BITMAP, true);
+          return;
+        }
+
+        if (inAbout) {
+          stampBitmap(ARROW_BITMAP, false);
+          return;
+        }
+
+        const radius = 8.2;
+        const rInt = Math.ceil(radius) + 1;
+        for (let dy = -rInt; dy <= rInt; dy++) {
+          for (let dx = -rInt; dx <= rInt; dx++) {
+            const dist = Math.hypot(dx, dy);
+            const c = centerCol + dx;
+            const r = centerRow + dy;
+            const jitter = (hash2D(c, r) - 0.5) * 1.8;
+
+            if (dist + jitter <= radius) {
+              const newHeat = Math.max(0.16, 1.0 - (dist / (radius + 0.8)));
+              const key = c + ',' + r;
+              const existing = activeTrailCells.get(key);
+              if (!existing || existing.heat < newHeat) {
+                activeTrailCells.set(key, {
+                  c,
+                  r,
+                  heat: newHeat,
+                  arrowMode: false,
+                  seed: hash2D(c, r)
+                });
+              }
+            }
+          }
+        }
+      }
+
+      window.addEventListener('mousemove', (e) => {
+        pointer.clientX = e.clientX;
+        pointer.clientY = e.clientY;
+        pointer.gridX = Math.floor(e.pageX / PIX);
+        pointer.gridY = Math.floor(e.pageY / PIX);
+        pointer.lastMoveTime = performance.now();
+
+        // While the cursor is moving, hide Pac-Man so it restarts fresh where the cursor stops
+        if (!alwaysPacManMode) {
+          bgPacMan.active = false;
+        }
+
+        // Check distance to the male human character on the hero canvas
+        if (humanState.pageCX !== undefined) {
+          humanState.screenX = humanState.pageCX;
+          humanState.screenY = humanState.pageCY - window.scrollY;
+          const dxH = Math.abs(e.clientX - humanState.screenX);
+          const dyH = Math.abs(e.clientY - humanState.screenY);
+          const distH = Math.hypot(e.clientX - humanState.screenX, e.clientY - humanState.screenY);
+
+          humanState.isCursorOnHuman = (dxH <= humanState.halfW && dyH <= humanState.halfH);
+          humanState.isCursorNearHuman = (!humanState.isCursorOnHuman && distH <= humanState.nearRadius);
+        }
+
+        if (aboutSectionEl) {
+          const rect = aboutSectionEl.getBoundingClientRect();
+          pointer.inAboutSection = (
+            e.clientY >= rect.top &&
+            e.clientY <= rect.bottom &&
+            e.clientX >= rect.left &&
+            e.clientX <= rect.right
+          );
+        }
+
+        stampCursorCells(e.pageX, e.pageY, pointer.inAboutSection);
+
+        if (coordDisplay) {
+          const gx = String(Math.max(0, pointer.gridX)).padStart(3, '0');
+          const gy = String(Math.max(0, pointer.gridY)).padStart(3, '0');
+          coordDisplay.textContent = `GRID [X: ${gx}, Y: ${gy}]`;
+        }
+      });
+
+      // Mouse events do not fire while the page scrolls under a still cursor, so keep the
+      // cursor's page tile in sync with the scroll position.
+      window.addEventListener('scroll', () => {
+        if (pointer.clientY > -9000) {
+          pointer.gridY = Math.floor((pointer.clientY + window.scrollY) / PIX);
+        }
+      }, { passive: true });
+
+      window.addEventListener('click', (e) => {
+        clickRipples.push({
+          gx: e.pageX / PIX,
+          gy: e.pageY / PIX,
+          radius: 0,
+          maxRadius: 40
+        });
+      });
+
+      function heatToColor(heat, seed, arrowMode, heartMode) {
+        if (heartMode) {
+          if (heat > 0.72) return '#E63946'; // Crisp Pixel Heart Red
+          if (heat > 0.42) return '#DF5A32'; // Warm Coral-Orange Heart Fade
+          return '#F4A261';
+        }
+        if (arrowMode) {
+          if (heat > 0.7) return '#56B881';
+          if (heat > 0.4) return '#4BAAC8';
+          return '#C7EE7B';
+        }
+        if (heat > 0.82) return '#DF5A32'; // Thermal Red-Orange Core
+        if (heat > 0.66) return '#F4A261'; // Warm Amber
+        if (heat > 0.48) return '#C7EE7B'; // Lime-Yellow
+        if (heat > 0.32) return '#56B881'; // Emerald Green
+        if (heat > 0.18) return '#4BAAC8'; // Cyan
+        return seed > 0.35 ? '#2851C8' : '#14285D'; // Royal Blue / Navy
+      }
+
+      // Draw ONE compact, crisp Pixelated Pac-Man Sprite (radius 3.2 sub-cells on an 8px sub-grid = ~52px total diameter, matching Screenshot 2!)
+      function drawSmallPixelPacMan(ctx, centerX, centerY, dirX, mouthOpen) {
+        const sub = 7; // Crisp 7px micro-tiles so the whole Pac-Man is compact (~60px) just like Screenshot 2
+        const tile = 6;
+        const radius = 4.1;
+        const mouthAngle = mouthOpen ? 0.56 : 0.10;
+
+        for (let dy = -4; dy <= 4; dy++) {
+          for (let dx = -4; dx <= 4; dx++) {
+            const dist = Math.hypot(dx, dy);
+            if (dist > radius) continue;
+
+            const lookX = dx * (dirX >= 0 ? 1 : -1);
+            const angle = Math.atan2(Math.abs(dy), lookX);
+            if (lookX > 0 && angle < mouthAngle) {
+              continue; // Chomping mouth wedge
+            }
+
+            // Eye pixel gap
+            if (lookX === 1 && dy === -2) {
+              continue;
+            }
+
+            // Exact Screenshot 2 Blue/Cyan/Green pixel pattern inside the small Pac-Man
+            let color = '#56B881'; // Emerald body
+            if (dx * dirX < -1 && dy < 0) {
+              color = '#2851C8'; // Royal blue upper-back rim
+            } else if (dist > 3.1) {
+              color = (dx + dy) % 2 === 0 ? '#2851C8' : '#4BAAC8'; // Blue/cyan outer border
+            } else if (dist < 1.7) {
+              color = '#C7EE7B'; // Lime highlight
+            }
+
+            ctx.fillStyle = color;
+            ctx.fillRect(
+              Math.floor(centerX + dx * sub),
+              Math.floor(centerY + dy * sub),
+              tile,
+              tile
+            );
+          }
+        }
+      }
+
+      // -------------------------------------------------------------------
+      // CARTOON AVATAR ON THE BACKGROUND TILES
+      // A shaded portrait is painted once off-screen, then quantised onto the
+      // same 7px tile grid as the page background (6px tile + 1px gap), so the
+      // avatar is literally made of background pixels and scrolls with the page.
+      // -------------------------------------------------------------------
+      // Procedural, shaded portrait -> quantised onto the page's PIX-pitch tile grid.
+      function buildPortraitFrames(rows, PIX) {
+        const VW = 410, VH = 480, cx = 250, BOT = 580, OX = 45, OY = 50;
+        const cols = Math.round(rows * VW / VH);
+        const TAU = Math.PI * 2;
+
+        function mulberry32(a) {
+          return function () {
+            a |= 0; a = a + 0x6D2B79F5 | 0;
+            let t = Math.imul(a ^ a >>> 15, 1 | a);
+            t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+            return ((t ^ t >>> 14) >>> 0) / 4294967296;
+          };
+        }
+
+        function paint(g, pose) {
+          const smile = pose > 0;
+          const rnd = mulberry32(5);
+          const OUT = '#2a1912', NAVY = '#0b1233';
+          const rad = (x, y, r, stops) => {
+            const gr = g.createRadialGradient(x, y, 0, x, y, r);
+            stops.forEach(s => gr.addColorStop(s[0], s[1]));
+            return gr;
+          };
+          const rr = (x, y, w, h, r) => {
+            g.beginPath();
+            g.moveTo(x + r, y);
+            g.lineTo(x + w - r, y); g.quadraticCurveTo(x + w, y, x + w, y + r);
+            g.lineTo(x + w, y + h - r); g.quadraticCurveTo(x + w, y + h, x + w - r, y + h);
+            g.lineTo(x + r, y + h); g.quadraticCurveTo(x, y + h, x, y + h - r);
+            g.lineTo(x, y + r); g.quadraticCurveTo(x, y, x + r, y);
+            g.closePath();
+          };
+          const SKIN = '#C58B5C', SKIN_SHADE = '#B27649';
+          const torso = () => {
+            g.beginPath();
+            g.moveTo(cx - 238, BOT);
+            g.bezierCurveTo(cx - 238, 505, cx - 214, 466, cx - 140, 448);
+            g.lineTo(cx - 72, 428); g.lineTo(cx + 72, 428); g.lineTo(cx + 140, 448);
+            g.bezierCurveTo(cx + 214, 466, cx + 238, 505, cx + 238, BOT);
+            g.closePath();
+          };
+          const head = () => {
+            g.beginPath();
+            g.moveTo(cx - 106, 238);
+            g.bezierCurveTo(cx - 110, 160, cx - 70, 104, cx, 104);
+            g.bezierCurveTo(cx + 70, 104, cx + 110, 160, cx + 106, 238);
+            g.bezierCurveTo(cx + 104, 318, cx + 66, 396, cx, 404);
+            g.bezierCurveTo(cx - 66, 396, cx - 104, 318, cx - 106, 238);
+            g.closePath();
+          };
+          // thick swept fringe with a stylised zig-zag edge
+          const hair = () => {
+            g.beginPath();
+            g.moveTo(cx - 112, 262);
+            g.bezierCurveTo(cx - 130, 160, cx - 96, 86, cx - 6, 82);
+            g.bezierCurveTo(cx + 88, 78, cx + 134, 132, cx + 112, 258);
+            g.lineTo(cx + 102, 292);
+            g.lineTo(cx + 98, 238);
+            [[88, 166], [70, 180], [50, 150], [30, 174], [8, 146], [-14, 176], [-38, 152], [-60, 178], [-84, 164], [-98, 226]]
+              .forEach(p => g.lineTo(cx + p[0], p[1]));
+            g.lineTo(cx - 102, 292);
+            g.closePath();
+          };
+
+          g.setTransform(1, 0, 0, 1, 0, 0); g.clearRect(0, 0, VW, VH); g.setTransform(1, 0, 0, 1, -OX, -OY);
+          g.lineJoin = 'round'; g.lineCap = 'round';
+
+          // hood bunched behind the neck
+          g.fillStyle = '#14285D';
+          g.beginPath(); g.ellipse(cx, 436, 134, 66, 0, 0, TAU); g.fill();
+          g.strokeStyle = NAVY; g.lineWidth = 6; g.stroke();
+          g.strokeStyle = 'rgba(120,150,255,0.25)'; g.lineWidth = 4;
+          g.beginPath(); g.ellipse(cx, 430, 118, 54, 0, Math.PI * 1.15, Math.PI * 1.55); g.stroke();
+
+          // hoodie body: flat colour + simple light/shade blocks + outline
+          g.fillStyle = '#2f56d6'; torso(); g.fill();
+          g.save(); torso(); g.clip();
+          g.fillStyle = 'rgba(255,255,255,0.13)';
+          g.beginPath(); g.moveTo(cx - 240, 440); g.lineTo(cx - 60, 440); g.lineTo(cx - 100, BOT); g.lineTo(cx - 240, BOT); g.closePath(); g.fill();
+          g.fillStyle = 'rgba(0,10,70,0.26)';
+          g.beginPath(); g.moveTo(cx + 70, 440); g.lineTo(cx + 240, 440); g.lineTo(cx + 240, BOT); g.lineTo(cx + 100, BOT); g.closePath(); g.fill();
+          g.restore();
+          g.strokeStyle = NAVY; g.lineWidth = 6; torso(); g.stroke();
+          g.lineWidth = 5; g.strokeStyle = 'rgba(8,20,100,0.45)';
+          [[-170, 500, -186, 540, -190, 580], [150, 500, 166, 540, 170, 580], [-30, 500, -34, 540, -30, 580]].forEach(p => {
+            g.beginPath(); g.moveTo(cx + p[0], p[1]); g.quadraticCurveTo(cx + p[2], p[3], cx + p[4], p[5]); g.stroke();
+          });
+
+          // headphone band: goes behind the neck, the cups rest on the chest
+          g.strokeStyle = '#0b1020'; g.lineWidth = 17;
+          [-1, 1].forEach(s => { g.beginPath(); g.moveTo(cx + s * 46, 388); g.quadraticCurveTo(cx + s * 80, 408, cx + s * 78, 456); g.stroke(); });
+          g.strokeStyle = '#3c465e'; g.lineWidth = 7;
+          [-1, 1].forEach(s => { g.beginPath(); g.moveTo(cx + s * 46, 388); g.quadraticCurveTo(cx + s * 80, 408, cx + s * 78, 456); g.stroke(); });
+
+          // neck + chest in the open neckline
+          g.fillStyle = SKIN_SHADE;
+          g.beginPath();
+          g.moveTo(cx - 46, 340); g.lineTo(cx + 46, 340);
+          g.bezierCurveTo(cx + 48, 392, cx + 56, 420, cx + 72, 432);
+          g.quadraticCurveTo(cx, 482, cx - 72, 432);
+          g.bezierCurveTo(cx - 56, 420, cx - 48, 392, cx - 46, 340);
+          g.closePath(); g.fill();
+          g.fillStyle = 'rgba(40,16,6,0.38)';
+          g.beginPath(); g.ellipse(cx, 402, 62, 20, 0, 0, TAU); g.fill();
+          g.strokeStyle = '#14285D'; g.lineWidth = 15;
+          g.beginPath(); g.moveTo(cx - 80, 430); g.quadraticCurveTo(cx, 488, cx + 80, 430); g.stroke();
+          g.strokeStyle = NAVY; g.lineWidth = 4;
+          g.beginPath(); g.moveTo(cx - 80, 438); g.quadraticCurveTo(cx, 496, cx + 80, 438); g.stroke();
+          // drawstrings
+          g.strokeStyle = '#e9f0ff'; g.lineWidth = 5;
+          [-1, 1].forEach(s => {
+            g.beginPath(); g.moveTo(cx + s * 26, 464); g.quadraticCurveTo(cx + s * 34, 492, cx + s * 28, 522); g.stroke();
+            g.fillStyle = '#4BAAC8'; g.beginPath(); g.arc(cx + s * 28, 526, 6, 0, TAU); g.fill();
+          });
+
+          // ears (they stick out a bit, like in the photo)
+          [-1, 1].forEach(s => {
+            g.fillStyle = SKIN;
+            g.beginPath(); g.ellipse(cx + s * 114, 268, 21, 38, s * -0.08, 0, TAU); g.fill();
+            g.strokeStyle = OUT; g.lineWidth = 5; g.stroke();
+            g.fillStyle = SKIN_SHADE;
+            g.beginPath(); g.ellipse(cx + s * 111, 270, 9, 22, 0, 0, TAU); g.fill();
+          });
+
+          // head: flat base + soft cartoon shading
+          g.fillStyle = SKIN; head(); g.fill();
+          g.save(); head(); g.clip();
+          g.fillStyle = 'rgba(95,52,24,0.20)';
+          g.beginPath(); g.moveTo(cx + 54, 110); g.lineTo(cx + 120, 110); g.lineTo(cx + 120, 410); g.lineTo(cx + 40, 410); g.quadraticCurveTo(cx + 84, 300, cx + 54, 110); g.closePath(); g.fill();
+          g.fillStyle = rad(cx - 24, 214, 90, [[0, 'rgba(236,190,140,0.40)'], [1, 'rgba(236,190,140,0)']]);
+          g.fillRect(cx - 110, 120, 220, 200);
+          g.fillStyle = 'rgba(205,110,85,0.22)';
+          g.beginPath(); g.ellipse(cx - 64, 312, 26, 15, 0, 0, TAU); g.fill();
+          g.beginPath(); g.ellipse(cx + 64, 312, 26, 15, 0, 0, TAU); g.fill();
+          // light stubble: moustache, chin and jaw
+          g.fillStyle = 'rgba(58,36,26,0.20)';
+          g.beginPath(); g.moveTo(cx - 52, 332); g.quadraticCurveTo(cx, 316, cx + 52, 332); g.quadraticCurveTo(cx + 40, 346, cx, 338); g.quadraticCurveTo(cx - 40, 346, cx - 52, 332); g.closePath(); g.fill();
+          g.beginPath(); g.moveTo(cx - 90, 330); g.quadraticCurveTo(cx - 80, 396, cx, 404); g.quadraticCurveTo(cx + 80, 396, cx + 90, 330);
+          g.quadraticCurveTo(cx + 60, 372, cx, 376); g.quadraticCurveTo(cx - 60, 372, cx - 90, 330); g.closePath(); g.fill();
+          for (let i = 0; i < 260; i++) {
+            const x = cx - 96 + rnd() * 192, y = 322 + rnd() * 84;
+            const inJaw = Math.hypot((x - cx) / 100, (y - 330) / 80) < 1;
+            if (!inJaw || (y < 360 && y > 340 && Math.abs(x - cx) < 40)) continue;
+            g.fillStyle = 'rgba(40,24,16,0.30)'; g.fillRect(x, y, 2.4, 2.4);
+          }
+          g.restore();
+          g.strokeStyle = OUT; g.lineWidth = 6; head(); g.stroke();
+
+          // eyes + brows
+          const ey = 244;
+          [-1, 1].forEach(s => {
+            const ex = cx + s * 51;
+            g.save();
+            g.beginPath(); g.moveTo(ex - 29, ey + 1); g.quadraticCurveTo(ex, ey - 27, ex + 29, ey + 1); g.quadraticCurveTo(ex, ey + 19, ex - 29, ey + 1); g.closePath();
+            g.clip();
+            g.fillStyle = '#fbf8f2'; g.fillRect(ex - 32, ey - 28, 64, 50);
+            g.fillStyle = '#4a2c1a'; g.beginPath(); g.arc(ex + 1, ey, 15, 0, TAU); g.fill();
+            g.fillStyle = '#120a06'; g.beginPath(); g.arc(ex + 1, ey, 8, 0, TAU); g.fill();
+            g.fillStyle = '#fff'; g.beginPath(); g.arc(ex - 4, ey - 6, 4, 0, TAU); g.fill();
+            g.beginPath(); g.arc(ex + 7, ey + 5, 1.8, 0, TAU); g.fill();
+            g.fillStyle = 'rgba(40,20,10,0.35)'; g.fillRect(ex - 32, ey - 28, 64, 16);
+            g.restore();
+            g.strokeStyle = OUT; g.lineWidth = 6;
+            g.beginPath(); g.moveTo(ex - 31, ey + 2); g.quadraticCurveTo(ex, ey - 29, ex + 31, ey + 2); g.stroke();
+            g.strokeStyle = 'rgba(80,40,20,0.5)'; g.lineWidth = 2.5;
+            g.beginPath(); g.moveTo(ex - 22, ey + 7); g.quadraticCurveTo(ex, ey + 20, ex + 22, ey + 7); g.stroke();
+            const lift = smile ? 5 : 0;
+            g.strokeStyle = '#17100d'; g.lineWidth = 14;
+            g.beginPath(); g.moveTo(ex - s * 32, ey - 46 - lift * 0.4); g.quadraticCurveTo(ex + s * 2, ey - 60 - lift, ex + s * 36, ey - 50 - lift * 0.6); g.stroke();
+          });
+
+          // nose
+          g.strokeStyle = 'rgba(90,48,24,0.75)'; g.lineWidth = 4;
+          g.beginPath(); g.moveTo(cx + 5, 262); g.quadraticCurveTo(cx + 20, 296, cx + 4, 310); g.stroke();
+          g.beginPath(); g.moveTo(cx - 24, 312); g.quadraticCurveTo(cx - 14, 322, cx - 2, 312); g.stroke();
+          g.fillStyle = 'rgba(90,44,20,0.8)';
+          g.beginPath(); g.ellipse(cx - 13, 313, 6, 4, 0.3, 0, TAU); g.fill();
+          g.beginPath(); g.ellipse(cx + 13, 313, 6, 4, -0.3, 0, TAU); g.fill();
+          g.fillStyle = 'rgba(255,225,185,0.30)';
+          g.beginPath(); g.arc(cx - 6, 298, 8, 0, TAU); g.fill();
+
+          // mouth: neutral by default, big smile with teeth on hover
+          const my = 352;
+          if (!smile) {
+            g.fillStyle = '#B06155';
+            g.beginPath(); g.moveTo(cx - 36, my); g.quadraticCurveTo(cx - 16, my - 13, cx, my - 8); g.quadraticCurveTo(cx + 16, my - 13, cx + 36, my);
+            g.quadraticCurveTo(cx, my + 22, cx - 36, my); g.closePath(); g.fill();
+            g.strokeStyle = '#5a251e'; g.lineWidth = 4.5;
+            g.beginPath(); g.moveTo(cx - 37, my); g.quadraticCurveTo(cx, my + 6, cx + 37, my); g.stroke();
+            g.fillStyle = 'rgba(255,205,195,0.40)';
+            g.beginPath(); g.ellipse(cx, my + 11, 14, 3.5, 0, 0, TAU); g.fill();
+          } else {
+            g.save();
+            g.beginPath(); g.moveTo(cx - 58, my - 10); g.quadraticCurveTo(cx, my - 22, cx + 58, my - 10); g.quadraticCurveTo(cx, my + 44, cx - 58, my - 10); g.closePath();
+            g.clip();
+            g.fillStyle = '#4a170d'; g.fillRect(cx - 62, my - 26, 124, 80);
+            g.fillStyle = '#fdfcf8'; g.fillRect(cx - 62, my - 24, 124, 30);
+            g.strokeStyle = 'rgba(120,100,80,0.45)'; g.lineWidth = 2;
+            for (let i = -4; i <= 4; i++) { g.beginPath(); g.moveTo(cx + i * 13, my - 22); g.lineTo(cx + i * 13, my + 6); g.stroke(); }
+            g.fillStyle = '#c4574f'; g.beginPath(); g.ellipse(cx, my + 26, 24, 12, 0, 0, TAU); g.fill();
+            g.restore();
+            g.strokeStyle = '#5a251e'; g.lineWidth = 6;
+            g.beginPath(); g.moveTo(cx - 58, my - 10); g.quadraticCurveTo(cx, my - 22, cx + 58, my - 10); g.quadraticCurveTo(cx, my + 44, cx - 58, my - 10); g.stroke();
+            g.strokeStyle = 'rgba(90,44,20,0.6)'; g.lineWidth = 3.5;
+            g.beginPath(); g.moveTo(cx - 68, my - 24); g.quadraticCurveTo(cx - 76, my - 8, cx - 64, my + 6); g.stroke();
+            g.beginPath(); g.moveTo(cx + 68, my - 24); g.quadraticCurveTo(cx + 76, my - 8, cx + 64, my + 6); g.stroke();
+          }
+
+          // hair
+          g.fillStyle = '#17100e'; hair(); g.fill();
+          g.save(); hair(); g.clip();
+          g.strokeStyle = '#523428'; g.lineWidth = 11;
+          g.beginPath(); g.moveTo(cx - 96, 150); g.quadraticCurveTo(cx - 30, 98, cx + 66, 118); g.stroke();
+          g.strokeStyle = '#6a4636'; g.lineWidth = 4;
+          g.beginPath(); g.moveTo(cx - 70, 142); g.quadraticCurveTo(cx - 10, 108, cx + 48, 128); g.stroke();
+          g.strokeStyle = 'rgba(70,44,34,0.9)'; g.lineWidth = 3;
+          for (let i = 0; i < 16; i++) {
+            const x = cx - 96 + rnd() * 200, y = 96 + rnd() * 54;
+            g.beginPath(); g.moveTo(x, y); g.quadraticCurveTo(x + 10, y + 18, x + 4 + rnd() * 14, y + 36 + rnd() * 20); g.stroke();
+          }
+          g.restore();
+          g.strokeStyle = '#0a0605'; g.lineWidth = 6; hair(); g.stroke();
+
+          // spectacles
+          const lensL = () => rr(cx - 92, ey - 30, 82, 62, 24);
+          const lensR = () => rr(cx + 10, ey - 30, 82, 62, 24);
+          [lensL, lensR].forEach(fn => {
+            g.fillStyle = 'rgba(216,243,250,0.10)'; fn(); g.fill();
+            g.save(); fn(); g.clip();
+            g.fillStyle = 'rgba(255,255,255,0.16)';
+            g.beginPath(); g.moveTo(cx - 118, ey - 40); g.lineTo(cx - 64, ey - 40); g.lineTo(cx - 100, ey + 40); g.lineTo(cx - 150, ey + 40); g.closePath(); g.fill();
+            g.beginPath(); g.moveTo(cx - 16, ey - 40); g.lineTo(cx + 38, ey - 40); g.lineTo(cx + 2, ey + 40); g.lineTo(cx - 50, ey + 40); g.closePath(); g.fill();
+            g.restore();
+          });
+          g.strokeStyle = '#161c29'; g.lineWidth = 9;
+          lensL(); g.stroke(); lensR(); g.stroke();
+          g.beginPath(); g.moveTo(cx - 10, ey - 8); g.quadraticCurveTo(cx, ey - 18, cx + 10, ey - 8); g.stroke();
+          g.lineWidth = 7;
+          g.beginPath(); g.moveTo(cx - 92, ey - 14); g.lineTo(cx - 122, ey - 8); g.stroke();
+          g.beginPath(); g.moveTo(cx + 92, ey - 14); g.lineTo(cx + 122, ey - 8); g.stroke();
+
+          // headphone cups resting on the chest (in front of the hoodie)
+          [-1, 1].forEach(s => {
+            g.save(); g.translate(cx + s * 82, 484); g.rotate(s * 0.12);
+            g.fillStyle = '#242c3d'; rr(-30, -38, 60, 76, 24); g.fill();
+            g.strokeStyle = '#080c18'; g.lineWidth = 5; g.stroke();
+            g.strokeStyle = '#DF5A32'; g.lineWidth = 8;
+            g.beginPath(); g.ellipse(0, 0, 17, 23, 0, 0, TAU); g.stroke();
+            g.fillStyle = '#3b455c'; g.beginPath(); g.ellipse(0, 0, 10, 15, 0, 0, TAU); g.fill();
+            g.strokeStyle = 'rgba(255,255,255,0.38)'; g.lineWidth = 3;
+            g.beginPath(); g.arc(0, 0, 27, Math.PI * 1.1, Math.PI * 1.45); g.stroke();
+            g.restore();
+          });
+
+          // raised waving hand (hover frames)
+          if (pose > 0) {
+            g.strokeStyle = NAVY; g.lineWidth = 66; g.lineJoin = 'round'; g.lineCap = 'round';
+            g.beginPath(); g.moveTo(cx + 130, 470); g.lineTo(cx + 192, 545); g.lineTo(cx + 168, 424); g.stroke();
+            g.strokeStyle = '#2f56d6'; g.lineWidth = 56;
+            g.beginPath(); g.moveTo(cx + 130, 470); g.lineTo(cx + 192, 545); g.lineTo(cx + 168, 424); g.stroke();
+            g.strokeStyle = '#14285D'; g.lineWidth = 60; g.lineCap = 'butt';
+            g.beginPath(); g.moveTo(cx + 168, 428); g.lineTo(cx + 168, 412); g.stroke();
+            g.save();
+            g.translate(cx + 168, 406);
+            g.rotate(pose === 1 ? -0.22 : 0.26);
+            g.lineWidth = 5; g.strokeStyle = OUT;
+            [[-24, -58, -0.20, 26], [-8, -72, -0.05, 30], [10, -72, 0.05, 29], [26, -58, 0.20, 25]].forEach(f => {
+              g.save(); g.translate(f[0], f[1]); g.rotate(f[2]);
+              g.fillStyle = SKIN; g.beginPath(); g.ellipse(0, -f[3] * 0.55, 10, f[3], 0, 0, TAU); g.fill(); g.stroke();
+              g.restore();
+            });
+            g.save(); g.translate(-36, -28); g.rotate(-0.9);
+            g.fillStyle = SKIN; g.beginPath(); g.ellipse(0, -10, 10, 24, 0, 0, TAU); g.fill(); g.stroke();
+            g.restore();
+            g.fillStyle = SKIN; g.beginPath(); g.ellipse(0, -34, 34, 38, 0, 0, TAU); g.fill(); g.stroke();
+            g.fillStyle = 'rgba(95,52,24,0.20)';
+            g.beginPath(); g.ellipse(14, -30, 18, 32, 0, 0, TAU); g.fill();
+            g.restore();
+          }
+        }
+
+        function downscale(src, tw, th) {
+          let cur = src;
+          while (cur.width / 2 >= tw * 1.4 && cur.height / 2 >= th * 1.4) {
+            const c = document.createElement('canvas');
+            c.width = Math.round(cur.width / 2); c.height = Math.round(cur.height / 2);
+            const x = c.getContext('2d'); x.imageSmoothingEnabled = true; x.imageSmoothingQuality = 'high';
+            x.drawImage(cur, 0, 0, c.width, c.height); cur = c;
+          }
+          const out = document.createElement('canvas'); out.width = tw; out.height = th;
+          const o = out.getContext('2d'); o.imageSmoothingEnabled = true; o.imageSmoothingQuality = 'high';
+          o.drawImage(cur, 0, 0, tw, th);
+          return out;
+        }
+
+        const frames = [0, 1, 2].map(pose => {
+          const big = document.createElement('canvas'); big.width = VW; big.height = VH;
+          paint(big.getContext('2d'), pose);
+          const small = downscale(big, cols, rows);
+          const data = small.getContext('2d').getImageData(0, 0, cols, rows).data;
+          const tiles = document.createElement('canvas'); tiles.width = cols * PIX; tiles.height = rows * PIX;
+          const t = tiles.getContext('2d');
+          for (let r = 0; r < rows; r++) {
+            for (let c = 0; c < cols; c++) {
+              const i = (r * cols + c) * 4;
+              if (data[i + 3] < 120) continue;
+              const n = Math.sin((c * 12.9898 + r * 78.233) * 43758.5453) * 43758.5453;
+              const grain = 1 + ((n - Math.floor(n)) - 0.5) * 0.025;
+              const cl = (v) => Math.max(0, Math.min(255, Math.round(((v - 128) * 1.12 + 128) * grain)));
+              t.fillStyle = 'rgb(' + cl(data[i]) + ',' + cl(data[i + 1]) + ',' + cl(data[i + 2]) + ')';
+              t.fillRect(c * PIX, r * PIX, PIX - 1, PIX - 1);
+            }
+          }
+          return tiles;
+        });
+        return { cols, rows, frames, big: null };
+      }
+
+
+      const portrait = { rows: 0, cols: 0, frames: null };
+      const HI_BITMAP = ['101011101', '101001001', '111001001', '101001000', '101011101'];
+      let avatarSlotEl = null;
+
+      function drawAvatarOnBackground(bandTop, bandBottom) {
+        if (!avatarSlotEl) avatarSlotEl = document.getElementById('avatarSlot');
+        if (!avatarSlotEl) return;
+        const r = avatarSlotEl.getBoundingClientRect();
+        if (r.height < 120 || r.width < 120) return;
+
+        // Fit the portrait inside its slot (leave room for the telemetry pill under it)
+        const aspect = 410 / 480;
+        const fitH = r.height - 52;
+        const fitW = r.width;
+        const rows = Math.max(30, Math.min(70, Math.floor(Math.min(fitH, fitW / aspect) / PIX)));
+        if (portrait.rows !== rows) {
+          const built = buildPortraitFrames(rows, PIX);
+          portrait.rows = rows;
+          portrait.cols = built.cols;
+          portrait.frames = built.frames;
+        }
+        const w = portrait.cols * PIX, h = rows * PIX;
+
+        // Snap to the page tile grid so every avatar tile sits exactly on a background tile
+        const ax = Math.round((r.left + (r.width - w) / 2) / PIX) * PIX;
+        const ay = Math.round((r.top + window.scrollY + (fitH + 8 - h) / 2) / PIX) * PIX;
+
+        // Hit-box used by the mouse handler (cursor ON him => smile + wave, NEAR him => heart)
+        humanState.pageCX = ax + w / 2;
+        humanState.pageCY = ay + h / 2;
+        humanState.halfW = Math.floor(w * 0.5);
+        humanState.halfH = Math.floor(h * 0.5);
+        humanState.nearRadius = Math.max(humanState.halfW, humanState.halfH) + 40;
+
+        // Neutral face by default; smile + wave only while the cursor is on him
+        let frame = portrait.frames[0];
+        if (humanState.isCursorOnHuman) {
+          humanState.waveTick += 1;
+          frame = portrait.frames[(Math.floor(humanState.waveTick / 10) % 2 === 0) ? 1 : 2];
+        } else {
+          humanState.waveTick = 0;
+        }
+        if (ay > bandBottom || ay + h < bandTop) return;
+
+        gCtx.globalAlpha = 1.0;
+        gCtx.drawImage(frame, ax, ay);
+
+        if (humanState.isCursorOnHuman) {
+          // "HI!" bubble in the free space beside his head (above the name), kept inside the page width
+          const bx = Math.min(ax + Math.round(w * 0.80 / PIX) * PIX, Math.floor((globalCursorCanvas.width - 19 * PIX) / PIX) * PIX);
+          const by = ay + PIX;
+          gCtx.fillStyle = '#56B881';
+          for (let br = 0; br < HI_BITMAP.length; br++) {
+            for (let bc = 0; bc < HI_BITMAP[br].length; bc++) {
+              if (HI_BITMAP[br][bc] !== '1') continue;
+              for (let sy = 0; sy < 2; sy++) {
+                for (let sx = 0; sx < 2; sx++) {
+                  gCtx.fillRect(bx + (bc * 2 + sx) * PIX, by + (br * 2 + sy) * PIX, PIX - 1, PIX - 1);
+                }
+              }
+            }
+          }
+        }
+      }
+
+      // The name is drawn from the same 7px tiles: each letter pixel is k x k background tiles.
+      let nameBlockEl = null;
+      function drawNameOnBackground(bandTop, bandBottom) {
+        if (!nameBlockEl) nameBlockEl = document.getElementById('nameBlock');
+        if (!nameBlockEl) return;
+        const lines = headerBitmap;
+        let maxCols = 1;
+        lines.forEach((l) => { maxCols = Math.max(maxCols, l.length); });
+        let r = nameBlockEl.getBoundingClientRect();
+        if (r.width < 60) return;
+        const k = Math.max(1, Math.min(3, Math.floor(r.width / (maxCols * PIX))));
+        const cell = k * PIX;
+        const blockH = (lines.length * 7 + (lines.length - 1) * 2) * cell;
+        if (nameBlockEl.dataset.h !== String(blockH)) {
+          nameBlockEl.style.height = blockH + 'px';
+          nameBlockEl.dataset.h = String(blockH);
+          r = nameBlockEl.getBoundingClientRect();
+        }
+        const left = Math.round(r.left / PIX) * PIX;
+        const top = Math.round((r.top + window.scrollY) / PIX) * PIX;
+        if (top > bandBottom || top + blockH < bandTop) return;
+
+        const havePtr = pointer.clientX > -9000;
+        const s = cell / 14;
+        gCtx.globalAlpha = 1.0;
+        // soft pixel shadow first, then the letters
+        gCtx.fillStyle = 'rgba(20, 40, 93, 0.22)';
+        lines.forEach((bits, li) => {
+          for (let c = 0; c < bits.length; c++) for (let row = 0; row < 7; row++) {
+            if (bits[c][row]) gCtx.fillRect(left + c * cell + 3, top + (li * 9 + row) * cell + 3, cell - 1, cell - 1);
+          }
+        });
+        lines.forEach((bits, li) => {
+          for (let c = 0; c < bits.length; c++) for (let row = 0; row < 7; row++) {
+            if (!bits[c][row]) continue;
+            const x = left + c * cell, y = top + (li * 9 + row) * cell;
+            let fill = '#14285D';
+            let hot = false;
+            if (havePtr) {
+              const d = Math.hypot(x + cell / 2 - pointer.clientX, y - window.scrollY + cell / 2 - pointer.clientY);
+              if (d < 42 * s) { fill = '#DF5A32'; hot = true; }
+              else if (d < 78 * s) { fill = '#56B881'; hot = true; }
+              else if (d < 115 * s) { fill = '#4BAAC8'; hot = true; }
+            }
+            if (!hot) {
+              const wave = Math.sin(c * 0.22 - waveTime * 2.2 + row * 0.3 + li);
+              if (wave > 0.82) fill = '#2851C8';
+              else if (wave > 0.65 && row === 0) fill = '#4BAAC8';
+            }
+            gCtx.fillStyle = fill;
+            gCtx.fillRect(x, y, cell - 1, cell - 1);
+          }
+        });
+      }
+
+      let lastFrameTime = performance.now();
+
+      function renderGlobalPixelEngine(now) {
+        const dt = now - lastFrameTime;
+        lastFrameTime = now;
+
+        // The canvas is as tall as the whole page and scrolls with it, so only the
+        // band that is currently on screen is cleared and redrawn each frame.
+        const bandTop = Math.max(0, window.scrollY - PIX * 4);
+        const bandBottom = window.scrollY + window.innerHeight + PIX * 4;
+        const canvasW = globalCursorCanvas.width;
+        gCtx.clearRect(0, bandTop, canvasW, bandBottom - bandTop);
+
+        const idleMs = now - pointer.lastMoveTime;
+        const isCursorIdle = idleMs > 500 || alwaysPacManMode;
+
+        // Spawn the small Pac-Man at the page tile where the cursor stopped
+        if (isCursorIdle && !bgPacMan.active) {
+          const hasPointer = pointer.gridX >= 0 && pointer.gridY >= 0 && pointer.gridX < gCols && pointer.gridY < gRows;
+          const spawnCol = hasPointer ? pointer.gridX : defaultSpawnCol();
+          const spawnRow = hasPointer ? pointer.gridY : defaultSpawnRow();
+          spawnPacManAtCursor(spawnCol, spawnRow);
+        }
+
+        // Update top status indicator
+        if (isCursorIdle) {
+          pacmanStatusDot.style.backgroundColor = '#56B881';
+          pacmanStatusLabel.textContent = 'IDLE MODE: SMALL PIXEL PAC-MAN STARTED AT CURSOR';
+          if (elevDisplay) elevDisplay.textContent = 'PAC-MAN: CHOMPING FROM CURSOR STOP';
+        } else {
+          pacmanStatusDot.style.backgroundColor = '#DF5A32';
+          pacmanStatusLabel.textContent = 'CURSOR MOVING: STOP CURSOR TO SPAWN PAC-MAN HERE';
+          if (elevDisplay) elevDisplay.textContent = 'CURSOR TRAIL: ACTIVE';
+        }
+
+        // 1) Pac-Man steps exactly one background tile at a time, so he always sits on the grid
+        if (isCursorIdle && bgPacMan.active) {
+          bgPacMan.stepTimer += dt;
+          if (bgPacMan.stepTimer > 85) {
+            bgPacMan.stepTimer = 0;
+            bgPacMan.col += bgPacMan.dirX;
+            bgPacMan.mouthOpen = !bgPacMan.mouthOpen;
+
+            // Eat pellets as Pac-Man passes over them
+            for (let i = 0; i < bgPacMan.pellets.length; i++) {
+              const p = bgPacMan.pellets[i];
+              if (!p.eaten && Math.abs(p.c - bgPacMan.col) <= 3) {
+                p.eaten = true;
+              }
+            }
+
+            // When reaching the page edge, bounce back along the line
+            if (bgPacMan.dirX > 0 && bgPacMan.col > gCols - 6) {
+              bgPacMan.dirX = -1;
+              spawnPacManAtCursor(gCols - 7, bgPacMan.row);
+            } else if (bgPacMan.dirX < 0 && bgPacMan.col < 5) {
+              bgPacMan.dirX = 1;
+              spawnPacManAtCursor(6, bgPacMan.row);
+            }
+          }
+
+          // Uneaten pellets: one background tile each, in page coordinates
+          gCtx.globalAlpha = 0.92;
+          gCtx.fillStyle = '#56B881';
+          for (let i = 0; i < bgPacMan.pellets.length; i++) {
+            const p = bgPacMan.pellets[i];
+            if (!p.eaten) {
+              gCtx.fillRect(p.c * PIX, p.r * PIX, PIX - 1, PIX - 1);
+            }
+          }
+
+          // Pac-Man is built from the same tiles as the background (centre tile = col,row)
+          drawSmallPixelPacMan(
+            gCtx,
+            bgPacMan.col * PIX,
+            bgPacMan.row * PIX,
+            bgPacMan.dirX,
+            bgPacMan.mouthOpen
+          );
+          gCtx.globalAlpha = 1.0;
+        }
+
+        // 2) Expand click ripples
+        for (let i = clickRipples.length - 1; i >= 0; i--) {
+          const rp = clickRipples[i];
+          rp.radius += 1.7;
+          const rInt = Math.ceil(rp.radius + 3);
+          for (let dy = -rInt; dy <= rInt; dy++) {
+            for (let dx = -rInt; dx <= rInt; dx++) {
+              const d = Math.hypot(dx, dy);
+              if (Math.abs(d - rp.radius) < 2.6) {
+                const c = Math.floor(rp.gx + dx);
+                const r = Math.floor(rp.gy + dy);
+                if (c < 0 || r < 0 || c >= gCols || r >= gRows) continue;
+                const key = c + ',' + r;
+                const rippleHeat = Math.max(0.2, 0.95 * (1 - rp.radius / rp.maxRadius));
+                activeTrailCells.set(key, {
+                  c,
+                  r,
+                  heat: rippleHeat,
+                  arrowMode: false,
+                  seed: hash2D(c, r)
+                });
+              }
+            }
+          }
+          if (rp.radius >= rp.maxRadius) {
+            clickRipples.splice(i, 1);
+          }
+        }
+
+        // 3) Render & decay cursor heatmap trail cells (page coordinates)
+        activeTrailCells.forEach((cell, key) => {
+          const px = cell.c * PIX;
+          const py = cell.r * PIX;
+
+          if (py > bandTop - PIX && py < bandBottom && px > -PIX && px < canvasW) {
+            gCtx.globalAlpha = Math.min(0.9, cell.heat * 0.95);
+            gCtx.fillStyle = heatToColor(cell.heat, cell.seed, cell.arrowMode, cell.heartMode);
+            gCtx.fillRect(px, py, PIX - 1, PIX - 1);
+          }
+
+          cell.heat -= (cell.arrowMode || cell.heartMode) ? 0.055 : 0.032;
+          if (cell.heat <= 0.03) {
+            activeTrailCells.delete(key);
+          }
+        });
+
+        drawNameOnBackground(bandTop, bandBottom);
+        drawAvatarOnBackground(bandTop, bandBottom);
+
+        gCtx.globalAlpha = 1.0;
+        requestAnimationFrame(renderGlobalPixelEngine);
+      }
+
+      requestAnimationFrame(renderGlobalPixelEngine);
+
+      // -------------------------------------------------------------------
+      // 5. PIXELATED MALE CHARACTER (PRANAY) WAVING "HI!" ON HOVER
+      //    - Wave animation is completely removed.
+      //    - When cursor is ON the male character: he waves his hand back
+      //      and forth with a pixelated "HI!" bubble.
+      //    - When cursor is NEAR the male character (not on him): the cursor
+      //      animation morphs into a pixelated HEART.
+      //    - When cursor is NOT on him: he stops waving and stands calmly.
+      // -------------------------------------------------------------------
+      const heroCanvas = document.getElementById('footslogCanvas');
+      const hCtx = heroCanvas.getContext('2d');
+      let hCols = 0;
+      let hRows = 0;
+      let waveTime = 0;
+
+      function resizeHeroCanvas() {
+        const rect = heroCanvas.parentElement.getBoundingClientRect();
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        heroCanvas.width = Math.floor(rect.width * dpr);
+        heroCanvas.height = Math.floor(rect.height * dpr);
+        hCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        hCols = Math.ceil(rect.width / CELL);
+        hRows = Math.ceil(rect.height / CELL);
+      }
+
+      window.addEventListener('resize', resizeHeroCanvas);
+      resizeHeroCanvas();
+
+      // The avatar is drawn on the page-wide background tiles (see drawAvatarOnBackground).
+      // This loop only advances the shimmer clock used by the header name and updates the status pill.
+      function renderHeroCharacter() {
+        waveTime += 0.015;
+        if (elevDisplay) {
+          if (humanState.isCursorOnHuman) {
+            elevDisplay.textContent = 'AVATAR: WAVING HI! 👋';
+          } else if (humanState.isCursorNearHuman) {
+            elevDisplay.textContent = 'NEAR AVATAR: HEART CURSOR ❤️';
+          }
+        }
+        requestAnimationFrame(renderHeroCharacter);
+      }
+      requestAnimationFrame(renderHeroCharacter);
+
+      // Mode Toggle & Wave Reseed Controls
+      const modeToggleBtn = document.getElementById('modeToggleBtn');
+      const modeIcon = document.getElementById('modeIcon');
+      modeToggleBtn.addEventListener('click', () => {
+        alwaysPacManMode = !alwaysPacManMode;
+        modeIcon.innerHTML = alwaysPacManMode ? 'PAC<br>LOCK' : 'AUTO<br>PAC';
+        showToast(alwaysPacManMode ? 'Pac-Man locked ON (runs even while moving mouse!)' : 'Auto Mode: Pac-Man runs when mouse is idle');
+      });
+
+      function triggerReseed() {
+        seedOffset = Math.random() * 100;
+        spawnPacManAtCursor(pointer.gridX > 0 ? pointer.gridX : defaultSpawnCol(), pointer.gridY > 0 ? pointer.gridY : defaultSpawnRow());
+        clickRipples.push({
+          gx: (window.innerWidth * 0.5) / PIX,
+          gy: (window.scrollY + window.innerHeight * 0.35) / PIX,
+          radius: 1,
+          maxRadius: 64
+        });
+        showToast('Respawned Pixel Pac-Man & regenerated terrain!');
+      }
+
+      document.getElementById('reseedWaveBtn').addEventListener('click', triggerReseed);
+      // Header name: drawn on the page's background tiles (see drawNameOnBackground).
+      let currentHeaderName = 'PRANAY REDDY';
+      const HEADER_GLYPHS = {
+        'A': ['01110','10001','10001','11111','10001','10001','10001'],
+        'B': ['11110','10001','10001','11110','10001','10001','11110'],
+        'C': ['01110','10001','10000','10000','10000','10001','01110'],
+        'D': ['11110','10001','10001','10001','10001','10001','11110'],
+        'E': ['11111','10000','10000','11110','10000','10000','11111'],
+        'F': ['11111','10000','10000','11110','10000','10000','10000'],
+        'G': ['01110','10001','10000','10111','10001','10001','01110'],
+        'H': ['10001','10001','10001','11111','10001','10001','10001'],
+        'I': ['111','010','010','010','010','010','111'],
+        'J': ['00111','00010','00010','00010','10010','10010','01100'],
+        'K': ['10001','10010','10100','11000','10100','10010','10001'],
+        'L': ['10000','10000','10000','10000','10000','10000','11111'],
+        'M': ['10001','11011','10101','10101','10001','10001','10001'],
+        'N': ['10001','11001','10101','10011','10001','10001','10001'],
+        'O': ['01110','10001','10001','10001','10001','10001','01110'],
+        'P': ['11110','10001','10001','11110','10000','10000','10000'],
+        'Q': ['01110','10001','10001','10001','10101','10010','01101'],
+        'R': ['11110','10001','10001','11110','10100','10010','10001'],
+        'S': ['01111','10000','10000','01110','00001','00001','11110'],
+        'T': ['11111','00100','00100','00100','00100','00100','00100'],
+        'U': ['10001','10001','10001','10001','10001','10001','01110'],
+        'V': ['10001','10001','10001','10001','10001','01010','00100'],
+        'W': ['10001','10001','10001','10101','10101','11011','10001'],
+        'X': ['10001','10001','01010','00100','01010','10001','10001'],
+        'Y': ['10001','10001','01010','00100','00100','00100','00100'],
+        'Z': ['11111','00001','00010','00100','01000','10000','11111'],
+        '.': ['00','00','00','00','00','11','11'],
+        '-': ['000','000','000','111','000','000','000'],
+        ' ': ['000','000','000','000','000','000','000']
+      };
+
+      // Two lines ("PRANAY" / "REDDY") so the name fits beside the avatar. Each line = columns of 7 bits.
+      function buildHeaderBitmap(text) {
+        const words = text.toUpperCase().trim().split(/\s+/).filter(Boolean);
+        const lines = words.length > 1 ? [words[0], words.slice(1).join(' ')] : [words[0] || ' '];
+        return lines.map((line) => {
+          const cols = [];
+          for (let i = 0; i < line.length; i++) {
+            const g = HEADER_GLYPHS[line[i]] || HEADER_GLYPHS[' '];
+            for (let c = 0; c < g[0].length; c++) {
+              const colBits = [];
+              for (let r = 0; r < 7; r++) colBits.push(g[r][c] === '1' ? 1 : 0);
+              cols.push(colBits);
+            }
+            if (i < line.length - 1) cols.push([0, 0, 0, 0, 0, 0, 0]);
+          }
+          return cols;
+        });
+      }
+      let headerBitmap = buildHeaderBitmap(currentHeaderName);
+
+      // Clicking the name respawns Pac-Man / regenerates the terrain, like the old header did
+      window.addEventListener('click', (e) => {
+        if (!nameBlockEl) return;
+        const nr = nameBlockEl.getBoundingClientRect();
+        if (e.clientX >= nr.left && e.clientX <= nr.right && e.clientY >= nr.top && e.clientY <= nr.bottom) triggerReseed();
+      });
+
+      // -------------------------------------------------------------------
+      // 6. PRANAY REDDY PANNALA'S PROJECTS WITH PIXEL-DISSOLVE REVEAL
+      // -------------------------------------------------------------------
+      const projectsData = [
+        {
+          id: 0,
+          code: 'PROJECT // 01 · TEAM OF 4',
+          title: 'CODEPULSE · SCALABLE CODE EVALUATION PLATFORM',
+          category: 'backend',
+          subtitle: 'Async Judge0 & Redis execution engine for 90 concurrent test-takers',
+          description: 'Collaborated in a team of 4 to design and develop a secure, scalable code evaluation platform on Spring Boot 3 and PostgreSQL, securing the REST API with JWT authentication, role-based access control, and 15-minute short-lived access tokens.',
+          metrics: [
+            'Engineered an asynchronous Code Execution Service using a self-hosted Judge0 instance and a Redis-backed queue, reliably processing simultaneous submissions for up to 90 concurrent test-takers.',
+            'Implemented a standardized API foundation with global exception handling and unified response wrappers across 15+ modular service endpoints.',
+            'Co-authored complete technical documentation, worked with teammates on design and implementation, and participated in code reviews.'
+          ],
+          tags: ['Java 21', 'Spring Boot 3', 'PostgreSQL', 'Redis', 'Docker', 'Judge0'],
+          palette: ['#14285D', '#2851C8', '#4BAAC8', '#C7EE7B']
+        },
+        {
+          id: 1,
+          code: 'PROJECT // 02 · IOT & CLOUD',
+          title: 'AUTO MOTOR · REAL-TIME MQTT & ESP32 CONTROLLER',
+          category: 'iot',
+          subtitle: 'Sub-second servo tap sequencing & remote pump actuation over HiveMQ',
+          description: 'Translated user requirements into a React application that communicates with embedded systems to remotely control a water pump motor and 3 taps, complete with live connection status and one-tap motor ON/OFF.',
+          metrics: [
+            'Implemented real-time MQTT communication (HiveMQ Cloud) with an ESP32 and PCA9685 servo driver to sequence 3 taps automatically, with per-tap timers and drag-and-drop ordering, achieving sub-second actuation latency.',
+            'Engineered a Netlify serverless API with a PostgreSQL backend to persist timer and sequence configurations across sessions.',
+            'Troubleshot both hardware and software issues across the ESP32, MQTT link, and React web application.'
+          ],
+          tags: ['React.js', 'MQTT (HiveMQ)', 'ESP32', 'PCA9685', 'Netlify Serverless', 'PostgreSQL'],
+          palette: ['#14285D', '#56B881', '#C7EE7B', '#DF5A32']
+        },
+        {
+          id: 2,
+          code: 'PROJECT // 03 · AI & DEEP LEARNING',
+          title: 'AGRIASSIST · MULTILINGUAL RAG & CNN DIAGNOSTICS',
+          category: 'ai',
+          subtitle: 'Gemini RAG agricultural advisor + >95% accuracy leaf disease CNN',
+          description: 'Built a Retrieval-Augmented Generation (RAG) agricultural chatbot using Python, Flask, and the Google Gemini API to deliver contextual agronomic advice alongside automated plant disease vision diagnostics.',
+          metrics: [
+            'Developed a MongoDB backend supporting personalized user profiles, concurrent conversation threads, and multi-language responses across 5 regional languages.',
+            'Trained a custom Convolutional Neural Network (CNN) to detect plant leaf diseases, achieving over 95% accuracy on validation data.',
+            'Integrated RAG context retrieval with Flask REST endpoints for fast, grounded farmer assistance.'
+          ],
+          tags: ['Python', 'Flask', 'MongoDB', 'RAG', 'Google Gemini API', 'CNN'],
+          palette: ['#2851C8', '#4BAAC8', '#DF5A32', '#C7EE7B']
+        }
+      ];
+
+      const projectsGrid = document.getElementById('projectsGrid');
+
+      function renderProjects(filter) {
+        projectsGrid.innerHTML = '';
+        const list = filter === 'all'
+          ? projectsData
+          : projectsData.filter(p => p.category === filter);
+
+        list.forEach((proj) => {
+          const card = document.createElement('article');
+          card.className = 'pixel-card border-2 border-[#14285D] flex flex-col justify-between overflow-hidden group';
+
+          card.innerHTML = `
+            <div>
+              <div class="px-5 py-3 bg-[#EFECE6] border-b-2 border-[#14285D] flex items-center justify-between font-mono-code text-[11px]">
+                <span class="font-bold text-[#14285D]">${proj.code}</span>
+                <span class="px-2 py-0.5 bg-[#14285D] text-white uppercase">${proj.category}</span>
+              </div>
+
+              <div class="relative w-full h-56 bg-[#0F172A] overflow-hidden select-none cursor-pointer project-visual-box" data-proj-id="${proj.id}">
+                <div class="absolute inset-0 p-5 flex flex-col justify-between font-mono-code text-white bg-gradient-to-br from-[#14285D] via-[#0F172A] to-[#1E293B]">
+                  <div class="flex items-center justify-between text-[10px] text-[#C7EE7B]">
+                    <span>SYSTEM ARCHITECTURE // LIVE SPEC</span>
+                    <span class="px-2 py-0.5 bg-[#52B788]/30 border border-[#52B788] text-[#C7EE7B]">VERIFIED</span>
+                  </div>
+                  <div class="my-auto space-y-2">
+                    <div class="text-sm sm:text-base font-bold text-[#48A9C5]">${proj.subtitle}</div>
+                    <div class="grid grid-cols-3 gap-2 pt-2 text-[10px]">
+                      <div class="p-2 bg-white/5 border border-white/15">
+                        <div class="text-slate-400">PRIMARY</div>
+                        <div class="font-bold text-white mt-0.5">${proj.tags[0]}</div>
+                      </div>
+                      <div class="p-2 bg-white/5 border border-white/15">
+                        <div class="text-slate-400">ENGINE</div>
+                        <div class="font-bold text-[#C7EE7B] mt-0.5">${proj.tags[1]}</div>
+                      </div>
+                      <div class="p-2 bg-white/5 border border-white/15">
+                        <div class="text-slate-400">DATA / LINK</div>
+                        <div class="font-bold text-[#48A9C5] mt-0.5">${proj.tags[2]}</div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="text-[10px] text-slate-300 flex justify-between">
+                    <span>CLICK TO OPEN FULL BREAKDOWN</span>
+                    <span class="text-[#DF5A32] font-bold">→ DETAILS</span>
+                  </div>
+                </div>
+
+                <canvas class="proj-pixel-canvas absolute inset-0 w-full h-full block"></canvas>
+              </div>
+
+              <div class="p-6">
+                <h4 class="font-mono-code text-xl font-extrabold text-[#14285D] uppercase tracking-wide">
+                  ${proj.title}
+                </h4>
+                <p class="font-mono-code text-xs sm:text-sm text-slate-700 mt-2.5 leading-relaxed">
+                  ${proj.description}
+                </p>
+
+                <div class="mt-4 flex flex-wrap gap-1.5">
+                  ${proj.tags.map(t => `<span class="px-2.5 py-1 bg-[#EFECE6] border border-[#14285D]/40 font-mono-code text-[11px] font-bold text-[#14285D]">${t}</span>`).join('')}
+                </div>
+              </div>
+            </div>
+
+            <div class="px-6 py-4 bg-[#EFECE6]/80 border-t-2 border-[#14285D] flex items-center justify-between font-mono-code text-xs">
+              <button type="button" data-project-inspect="${proj.id}" class="inspect-Trigger font-bold text-[#14285D] hover:text-[#DF5A32] uppercase tracking-wider">
+                + INSPECT ARCHITECTURE
+              </button>
+              <a href="https://github.com/Pran-droid" target="_blank" rel="noopener noreferrer" class="font-bold text-[#DF5A32] hover:underline uppercase">
+                GITHUB REPO ↗
+              </a>
+            </div>
+          `;
+
+          projectsGrid.appendChild(card);
+
+          const pCanvas = card.querySelector('.proj-pixel-canvas');
+          initProjectPixelCanvas(pCanvas, proj);
+        });
+
+        bindProjectButtons();
+      }
+
+      function initProjectPixelCanvas(pCanvas, proj) {
+        const pCtx = pCanvas.getContext('2d');
+        const box = pCanvas.parentElement;
+        let hovered = false;
+        let revealProgress = 0;
+
+        function drawCurtain() {
+          const rect = box.getBoundingClientRect();
+          if (pCanvas.width !== Math.floor(rect.width) || pCanvas.height !== Math.floor(rect.height)) {
+            pCanvas.width = Math.max(260, Math.floor(rect.width));
+            pCanvas.height = Math.max(180, Math.floor(rect.height));
+          }
+
+          const step = 12;
+          const pCols = Math.ceil(pCanvas.width / step);
+          const pRows = Math.ceil(pCanvas.height / step);
+
+          pCtx.clearRect(0, 0, pCanvas.width, pCanvas.height);
+
+          for (let r = 0; r < pRows; r++) {
+            for (let c = 0; c < pCols; c++) {
+              const cellNoise = hash2D(c + proj.id * 19, r + proj.id * 31);
+              if (cellNoise < revealProgress) continue;
+
+              if (cellNoise < revealProgress + 0.14 && revealProgress > 0.02) {
+                pCtx.fillStyle = '#4BAAC8';
+                pCtx.fillRect(c * step, r * step, step - 1, step - 1);
+                continue;
+              }
+
+              const nx = c / pCols;
+              const ny = r / pRows;
+              const horizon = 0.42 + 0.18 * Math.sin(nx * 5.0 + proj.id * 1.4);
+
+              if (ny < horizon - 0.12) {
+                pCtx.fillStyle = '#EFECE6';
+              } else if (ny < horizon) {
+                pCtx.fillStyle = proj.palette[3];
+              } else if (ny < horizon + 0.18) {
+                pCtx.fillStyle = proj.palette[2];
+              } else if (ny < horizon + 0.34) {
+                pCtx.fillStyle = proj.palette[1];
+              } else {
+                pCtx.fillStyle = proj.palette[0];
+              }
+
+              pCtx.fillRect(c * step, r * step, step - 1, step - 1);
+            }
+          }
+
+          if (revealProgress < 0.35) {
+            pCtx.fillStyle = 'rgba(20, 40, 93, 0.92)';
+            pCtx.fillRect(14, pCanvas.height - 44, 255, 30);
+            pCtx.fillStyle = '#FFFFFF';
+            pCtx.font = 'bold 11px "JetBrains Mono", monospace';
+            pCtx.fillText('HOVER TO DISSOLVE PIXEL MASK →', 22, pCanvas.height - 25);
+          }
+        }
+
+        function animateCurtain() {
+          if (hovered && revealProgress < 1) {
+            revealProgress = Math.min(1, revealProgress + 0.075);
+            drawCurtain();
+            requestAnimationFrame(animateCurtain);
+          } else if (!hovered && revealProgress > 0) {
+            revealProgress = Math.max(0, revealProgress - 0.075);
+            drawCurtain();
+            requestAnimationFrame(animateCurtain);
+          }
+        }
+
+        box.addEventListener('mouseenter', () => {
+          hovered = true;
+          requestAnimationFrame(animateCurtain);
+        });
+
+        box.addEventListener('mouseleave', () => {
+          hovered = false;
+          requestAnimationFrame(animateCurtain);
+        });
+
+        box.addEventListener('click', () => {
+          openProjectModal(proj.id);
+        });
+
+        setTimeout(drawCurtain, 30);
+        window.addEventListener('resize', drawCurtain);
+      }
+
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          filterBtns.forEach(b => {
+            b.className = 'filter-btn px-3.5 py-2 bg-[#EFECE6] text-[#14285D] border-2 border-[#14285D] font-semibold uppercase tracking-wider transition-colors';
+          });
+          btn.className = 'filter-btn px-3.5 py-2 bg-[#14285D] text-white font-semibold uppercase tracking-wider transition-colors';
+          renderProjects(btn.getAttribute('data-filter'));
+        });
+      });
+
+      const projectModal = document.getElementById('projectModal');
+      function openProjectModal(projId) {
+        const proj = projectsData.find(p => p.id === Number(projId));
+        if (!proj) return;
+        document.getElementById('modalProjCategory').textContent = proj.code;
+        document.getElementById('modalProjTitle').textContent = proj.title;
+        document.getElementById('modalProjDesc').textContent = proj.description;
+        document.getElementById('modalProjMetrics').innerHTML = proj.metrics
+          .map(m => `<li>${m}</li>`).join('');
+        document.getElementById('modalProjTags').innerHTML = proj.tags
+          .map(t => `<span class="px-2.5 py-1 bg-[#14285D] text-white text-xs">${t}</span>`).join('');
+        projectModal.classList.remove('hidden');
+      }
+
+      function bindProjectButtons() {
+        document.querySelectorAll('.inspect-Trigger').forEach(btn => {
+          btn.onclick = () => openProjectModal(btn.getAttribute('data-project-inspect'));
+        });
+      }
+
+      document.getElementById('closeProjectModalBtn').addEventListener('click', () => {
+        projectModal.classList.add('hidden');
+      });
+      document.getElementById('closeProjectModalBtnBottom').addEventListener('click', () => {
+        projectModal.classList.add('hidden');
+      });
+
+      renderProjects('all');
+
+      // -------------------------------------------------------------------
+      // 7. POLAROID COLLAGE STACK INTERACTION
+      // -------------------------------------------------------------------
+      const polaroids = document.querySelectorAll('.polaroid-card');
+      let topZ = 20;
+      polaroids.forEach(card => {
+        card.addEventListener('click', () => {
+          topZ += 1;
+          card.style.zIndex = String(topZ);
+          showToast('Highlight card brought to front');
+        });
+      });
+
+      // -------------------------------------------------------------------
+      // COMPETITIVE PROGRAMMING PROFILES POPUP (opens from the polaroid 03 card)
+      // Paste your profile URLs below; a row with an empty URL shows a toast instead of opening.
+      // -------------------------------------------------------------------
+      const PROFILE_LINKS = {
+        codolio: 'https://codolio.com/profile/Pran',
+        leetcode: 'https://leetcode.com/u/Pranay0606',
+        codechef: 'https://www.codechef.com/users/pran1406',
+        codeforces: 'https://codeforces.com/profile/pannalapranay1406'
+      };
+      const cpModal = document.getElementById('cpModal');
+      document.querySelectorAll('#cpModal [data-profile]').forEach((a) => {
+        const url = PROFILE_LINKS[a.dataset.profile];
+        if (url) { a.href = url; }
+        else {
+          a.addEventListener('click', (e) => { e.preventDefault(); showToast('Profile link not added yet.'); });
+        }
+      });
+      document.getElementById('polaroid3').addEventListener('click', () => cpModal.classList.remove('hidden'));
+      document.getElementById('closeCpModalBtn').addEventListener('click', () => cpModal.classList.add('hidden'));
+      cpModal.addEventListener('click', (e) => { if (e.target === cpModal) cpModal.classList.add('hidden'); });
+      window.addEventListener('keydown', (e) => { if (e.key === 'Escape') cpModal.classList.add('hidden'); });
+
+      // -------------------------------------------------------------------
+      // LIVE CODING STATS: stats.json is refreshed daily by the GitHub Action.
+      // If it can't be loaded (e.g. opened as a local file) the typed-in numbers stay.
+      // -------------------------------------------------------------------
+      fetch('stats.json', { cache: 'no-cache' })
+        .then((r) => (r.ok ? r.json() : Promise.reject()))
+        .then((s) => {
+          document.querySelectorAll('[data-stat]').forEach((el) => {
+            const v = s[el.dataset.stat];
+            if (typeof v === 'number' && v > 0) el.textContent = String(v);
+          });
+        })
+        .catch(() => {});
+
+      // -------------------------------------------------------------------
+      // 8. PRANAY'S EDUCATION & EXPERIENCE TIMELINE + SCROLL REVEAL
+      // -------------------------------------------------------------------
+      const timelineMilestones = [
+        {
+          time: 'MARCH 2021 · MUMBAI',
+          badge: '83.4% SCORE',
+          title: 'VIVEK VIDYALAYA · SECONDARY EDUCATION',
+          detail: 'Completed Secondary School Certificate (SSC) in Mumbai with 83.4%, building a strong foundation in mathematics and science.',
+          color: '#2851C8'
+        },
+        {
+          time: 'MAY 2023 · HYDERABAD',
+          badge: '95.1% SCORE',
+          title: 'NARAYANA JUNIOR COLLEGE · HIGHER SECONDARY (HSC)',
+          detail: 'Graduated Higher Secondary Education in Hyderabad with an outstanding 95.1% aggregate in Physics, Chemistry, and Mathematics.',
+          color: '#4BAAC8'
+        },
+        {
+          time: 'AUG 2023 – EXPECTED JUL 2027 · MUMBAI',
+          badge: 'CGPA: 8.61 / 10',
+          title: 'FR. CONCEICAO RODRIGUES COLLEGE OF ENGINEERING',
+          detail: 'Pursuing Bachelor of Engineering in Computer Engineering. Active competitive programmer (<span data-stat="total">416</span> problems across LeetCode, CodeForces & CodeChef).',
+          color: '#56B881'
+        },
+        {
+          time: '2025 – 2026 · CLOUD & AI HONORS',
+          badge: 'TOP 1% TOPPER',
+          title: 'NPTEL 100% TOPPER, AWS ACADEMY & GOOGLE CLOUD TRACK',
+          detail: 'Earned 100% (Top 1%) in IIT-proctored Neural Networks for CV & NLP, AWS Cloud Architecting (60 hrs), Google Cloud Engineer Track, and IBM SkillsBuild.',
+          color: '#DF5A32'
+        }
+      ];
+
+      const timelineContainer = document.getElementById('timelineContainer');
+      timelineMilestones.forEach((item, idx) => {
+        const isLeft = idx % 2 === 0;
+        const row = document.createElement('div');
+        row.className = `timeline-step flex flex-col md:flex-row items-center ${isLeft ? 'md:flex-row' : 'md:flex-row-reverse'} gap-4 md:gap-8`;
+
+        row.innerHTML = `
+          <div class="w-full md:w-5/12">
+            <div class="pixel-card p-5 sm:p-6 border-2 border-[#14285D] cursor-pointer hover:-translate-y-1 transition-transform">
+              <div class="flex items-center justify-between font-mono-code text-[11px] mb-2">
+                <span class="font-bold text-[#14285D]">${item.time}</span>
+                <span class="px-2 py-0.5 font-bold" style="background:${item.color}; color:${item.color === '#C7EE7B' ? '#14285D' : '#FFFFFF'}">
+                  ${item.badge}
+                </span>
+              </div>
+              <h4 class="font-mono-code text-base sm:text-lg font-extrabold text-[#14285D]">
+                ${item.title}
+              </h4>
+              <p class="font-mono-code text-xs text-slate-700 mt-2 leading-relaxed">
+                ${item.detail}
+              </p>
+            </div>
+          </div>
+
+          <div class="w-11 h-11 shrink-0 bg-[#14285D] border-2 border-[#EFECE6] shadow-md flex flex-col items-center justify-center font-mono-code text-xs font-bold text-white">
+            <span>0${idx + 1}</span>
+            <span class="text-[8px] text-[#C7EE7B] leading-none">▼</span>
+          </div>
+
+          <div class="hidden md:block md:w-5/12"></div>
+        `;
+
+        timelineContainer.appendChild(row);
+      });
+
+      const stepEls = document.querySelectorAll('.timeline-step');
+      if ('IntersectionObserver' in window) {
+        const obs = new IntersectionObserver((entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('in-view');
+            }
+          });
+        }, { threshold: 0.15 });
+        stepEls.forEach(el => obs.observe(el));
+      } else {
+        stepEls.forEach(el => el.classList.add('in-view'));
+      }
+
+      // -------------------------------------------------------------------
+      // 9. FOOTER PIXEL-BLOCK DOT-MATRIX MARQUEE ("lets build · lets talk")
+      // -------------------------------------------------------------------
+      const footerCanvas = document.getElementById('footerPixelMarquee');
+      const fCtx = footerCanvas.getContext('2d');
+
+      const PIXEL_FONT = {
+        'L': ['1000','1000','1000','1000','1111'],
+        'E': ['1111','1000','1110','1000','1111'],
+        'T': ['11111','00100','00100','00100','00100'],
+        'S': ['0111','1000','0110','0001','1110'],
+        'B': ['1110','1001','1110','1001','1110'],
+        'U': ['1001','1001','1001','1001','0110'],
+        'I': ['111','010','010','010','111'],
+        'D': ['1110','1001','1001','1001','1110'],
+        'H': ['1001','1001','1111','1001','1001'],
+        'R': ['1110','1001','1110','1010','1001'],
+        'N': ['10001','11001','10101','10011','10001'],
+        'O': ['0110','1001','1001','1001','0110'],
+        'W': ['10001','10001','10101','11011','10001'],
+        'A': ['0110','1001','1111','1001','1001'],
+        'K': ['1001','1010','1100','1010','1001'],
+        '·': ['00','00','11','00','00'],
+        ' ': ['000','000','000','000','000']
+      };
+
+      const bannerPhrase = 'LETS BUILD · LETS TALK · ';
+      const bitmapColumns = [];
+
+      for (let i = 0; i < bannerPhrase.length; i++) {
+        const ch = bannerPhrase[i];
+        const glyph = PIXEL_FONT[ch] || PIXEL_FONT[' '];
+        const w = glyph[0].length;
+        for (let col = 0; col < w; col++) {
+          const colBits = [];
+          for (let row = 0; row < 5; row++) {
+            colBits.push(glyph[row][col] === '1' ? 1 : 0);
+          }
+          bitmapColumns.push(colBits);
+        }
+        bitmapColumns.push([0, 0, 0, 0, 0]);
+        bitmapColumns.push([0, 0, 0, 0, 0]);
+      }
+
+      let marqueeOffset = 0;
+      function renderFooterMarquee() {
+        const rect = footerCanvas.parentElement.getBoundingClientRect();
+        if (footerCanvas.width !== Math.floor(rect.width)) {
+          footerCanvas.width = Math.floor(rect.width);
+        }
+
+        fCtx.clearRect(0, 0, footerCanvas.width, footerCanvas.height);
+        marqueeOffset += 0.22;
+
+        const block = 11;
+        const gap = 2;
+        const step = block + gap;
+        const visCols = Math.ceil(footerCanvas.width / step) + 2;
+        const startY = Math.floor((footerCanvas.height - 5 * step) / 2);
+
+        const palette = ['#2851C8', '#4BAAC8', '#56B881', '#C7EE7B', '#2851C8'];
+
+        for (let c = 0; c < visCols; c++) {
+          const idx = (Math.floor(marqueeOffset) + c) % bitmapColumns.length;
+          const colBits = bitmapColumns[idx];
+          for (let r = 0; r < 5; r++) {
+            if (colBits[r]) {
+              fCtx.fillStyle = palette[(c + r) % palette.length];
+              fCtx.fillRect(c * step, startY + r * step, block, block);
+            }
+          }
+        }
+
+        requestAnimationFrame(renderFooterMarquee);
+      }
+      requestAnimationFrame(renderFooterMarquee);
+
+      // -------------------------------------------------------------------
+      // 10. CUSTOMIZER & CONTACT MODAL WIRING
+      // -------------------------------------------------------------------
+      const editModal = document.getElementById('editModal');
+      const contactModal = document.getElementById('contactModal');
+
+      document.getElementById('toggleEditModeBtn').addEventListener('click', () => {
+        editModal.classList.remove('hidden');
+      });
+      document.getElementById('closeEditModalBtn').addEventListener('click', () => {
+        editModal.classList.add('hidden');
+      });
+      document.getElementById('cancelEditBtn').addEventListener('click', () => {
+        editModal.classList.add('hidden');
+      });
+
+      document.getElementById('customizerForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const heroName = document.getElementById('inputHeroName').value.trim() || 'PRANAY REDDY';
+        const fullName = document.getElementById('inputFullName').value.trim() || 'PRANAY REDDY';
+        const bio = document.getElementById('inputBio').value.trim();
+
+        currentHeaderName = heroName;
+        headerBitmap = buildHeaderBitmap(currentHeaderName);
+        document.getElementById('heroNameDisplay').textContent = heroName;
+        document.getElementById('aboutTitleHighlight').textContent = fullName;
+        if (bio) document.getElementById('aboutBioText').textContent = bio;
+
+        editModal.classList.add('hidden');
+        showToast('Portfolio updated!');
+      });
+      document.getElementById('footerHireBtn').addEventListener('click', () => {
+        contactModal.classList.remove('hidden');
+      });
+      document.getElementById('closeContactModalBtn').addEventListener('click', () => {
+        contactModal.classList.add('hidden');
+      });
+
+      // Contact form delivery via Netlify Forms (keeps your existing modal UI, no API key needed).
+      document.getElementById('contactForm').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const form = e.target;
+        const btn = form.querySelector('button[type="submit"]');
+        const name = document.getElementById('senderName').value.trim();
+
+        const label = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'SENDING...';
+        try {
+          const body = new URLSearchParams(new FormData(form)).toString();
+          const res = await fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body
+          });
+          if (res.ok) {
+            contactModal.classList.add('hidden');
+            form.reset();
+            showToast(`Message sent! Thanks ${name}, Pranay will reply soon.`);
+          } else {
+            showToast('Could not send. Please email pannalapranay1406@gmail.com directly.');
+          }
+        } catch (err) {
+          showToast('Network error. Please email pannalapranay1406@gmail.com directly.');
+        } finally {
+          btn.disabled = false;
+          btn.textContent = label;
+        }
+      });
+
+      document.getElementById('copyEmailSpotlightBtn').addEventListener('click', () => {
+        copyTextToClipboard('pannalapranay1406@gmail.com', 'Copied email: pannalapranay1406@gmail.com');
+      });
+      // -------------------------------------------------------------------
+      // TOP NAV: pixel monogram, active-section marker, scroll progress, mobile menu
+      // -------------------------------------------------------------------
+      (function setupNav() {
+        const menu = document.getElementById('navMenu');
+        const menuBtn = document.getElementById('navMenuBtn');
+        function setMenu(open) {
+          menu.classList.toggle('open', open);
+          menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          menuBtn.classList.toggle('is-open', open);
+        }
+        menuBtn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+        menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+        window.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+        window.addEventListener('resize', () => { if (window.innerWidth > 880) setMenu(false); });
+
+        const openContact = () => {
+          setMenu(false);
+          const f = document.getElementById('siteFooter');
+          if (f) f.scrollIntoView({ behavior: 'smooth', block: 'end' });
+        };
+        document.getElementById('navContactBtn').addEventListener('click', openContact);
+        document.getElementById('navMenuContact').addEventListener('click', openContact);
+
+        // Orange pixel underline on the link of the section currently in view
+        const navLinks = document.querySelectorAll('[data-nav]');
+        if ('IntersectionObserver' in window) {
+          const navObs = new IntersectionObserver((entries) => {
+            entries.forEach((en) => {
+              if (en.isIntersecting) navLinks.forEach((l) => l.classList.toggle('nav-active', l.dataset.nav === en.target.id));
+            });
+          }, { rootMargin: '-45% 0px -50% 0px' });
+          ['about-section', 'projects-section', 'guidelines-section', 'itinerary-section', 'toolkit-section']
+            .forEach((id) => { const el = document.getElementById(id); if (el) navObs.observe(el); });
+        }
+
+        // Tile-coloured scroll progress along the bottom edge of the bar
+        const bar = document.getElementById('navProgress');
+        let queued = false;
+        function onNavScroll() {
+          queued = false;
+          const max = document.documentElement.scrollHeight - window.innerHeight;
+          bar.style.width = (max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0) + '%';
+        }
+        window.addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(onNavScroll); } }, { passive: true });
+        window.addEventListener('resize', onNavScroll);
+        onNavScroll();
+      })();
+
+      document.getElementById('scrollToTopBtn').addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+    })();
+  </script>
+</body>
+</html>
