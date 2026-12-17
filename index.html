@@ -104,7 +104,7 @@
     /* Hero: name (left) and avatar (right) side by side. Plain CSS so it never depends on Tailwind. */
     #heroWrap { position: relative; width: 100%; height: 590px; }
     #footslogCanvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-    .hero-row { position: absolute; inset: 0; max-width: 78rem; margin: 0 auto; padding: 0 5rem 0 1.5rem;
+    .hero-row { position: absolute; inset: 0; max-width: 78rem; margin: 0 auto; padding: 0 1.5rem;
       display: flex; flex-direction: row; align-items: center; gap: 2rem; pointer-events: none; }
     #avatarSlot { flex: 6 1 0; min-width: 0; height: 100%; order: 2; }
     #nameSlot { flex: 6 1 0; min-width: 0; order: 1; display: flex; flex-direction: column; justify-content: center; }
@@ -114,7 +114,7 @@
       font-family: 'JetBrains Mono', monospace; text-transform: uppercase; color: #14285D; padding: 3px 8px; }
     .hero-tagline { margin-top: 22px; font-weight: 800; font-size: 1rem; letter-spacing: 0.18em; }
     .hero-sub { margin-top: 8px; font-weight: 500; font-size: 0.74rem; letter-spacing: 0.14em; color: #334155; }
-    @media (max-width: 1023px) { #heroWrap { height: 540px; } .hero-row { gap: 1.5rem; padding: 0 4.5rem 0 1.5rem; } }
+    @media (max-width: 1023px) { #heroWrap { height: 540px; } .hero-row { gap: 1.5rem; padding: 0 1.5rem; } }
     @media (max-width: 767px) {
       #heroWrap { height: 820px; }
       .hero-row { flex-direction: column; gap: 0.5rem; padding: 0.5rem 1.5rem 0; align-items: stretch; }
@@ -378,16 +378,6 @@
   <!-- ===================================================================== -->
   <section class="relative w-full overflow-hidden select-none z-10">
 
-    <!-- Floating Quick-Controls on Right Edge -->
-    <div class="fixed right-3 top-1/2 -translate-y-1/2 z-40 hidden sm:flex flex-col items-center gap-2 bg-[#EFECE6]/95 border-2 border-[#14285D] p-2 shadow-md">
-      <button id="modeToggleBtn" type="button" title="Toggle Cursor Trail vs Always-On Pac-Man" class="w-12 h-11 flex items-center justify-center border border-[#14285D]/30 bg-[#F7F6F2] hover:bg-[#14285D] hover:text-white transition-colors">
-        <span id="modeIcon" class="font-mono-code text-[9px] font-bold leading-tight text-center">AUTO<br>PAC</span>
-      </button>
-      <button id="reseedWaveBtn" type="button" title="Regenerate Pixel Wave & Spawn Pac-Man" class="w-12 h-8 flex items-center justify-center border border-[#14285D]/30 bg-[#F7F6F2] hover:bg-[#DF5A32] hover:text-white font-mono-code text-[10px] font-bold transition-colors">
-        SEED
-      </button>
-    </div>
-
     <!-- Main Interactive Pixel Wave Canvas -->
     <div id="heroWrap">
       <canvas id="footslogCanvas" class="w-full h-full block cursor-crosshair"></canvas>
@@ -395,19 +385,12 @@
       <div class="hero-row">
         <div id="avatarSlot"></div>
         <div id="nameSlot">
-          <!-- Accessibility heading synced with the customizer -->
+          <!-- Accessibility heading -->
           <h1 id="heroNameDisplay">PRANAY REDDY</h1>
           <div id="nameBlock" style="height:224px"></div>
           <p class="hero-tagline">Full-stack · AI</p>
           <p class="hero-sub">B.E. Computer Engineering · Fr. CRCE · Mumbai</p>
         </div>
-      </div>
-
-      <!-- Live Grid & Pac-Man Telemetry Pill -->
-      <div class="absolute bottom-3 left-4 sm:left-8 pointer-events-none flex flex-wrap items-center gap-3 bg-[#EFECE6]/90 border border-[#14285D]/40 px-3 py-1.5 font-mono-code text-[11px] text-[#14285D]">
-        <span id="cursorCoordDisplay">GRID [X: 042, Y: 018]</span>
-        <span class="text-[#DF5A32]">|</span>
-        <span id="elevationDisplay">PAC-MAN: CHOMPING PELLETS</span>
       </div>
     </div>
 
@@ -848,9 +831,6 @@
           </a>
         </div>
         <div class="flex items-center gap-6">
-          <button id="toggleEditModeBtn" type="button" class="px-2.5 py-1 bg-[#14285D] text-white text-[11px] font-mono-code uppercase tracking-wider hover:bg-[#DF5A32] transition-colors">
-            ✎ Customize Info
-          </button>
           <button type="button" id="scrollToTopBtn" class="hover:text-[#DF5A32] font-bold uppercase">
             ↑ BACK TO SUMMIT
           </button>
@@ -861,45 +841,7 @@
   </footer>
 
   <!-- ===================================================================== -->
-  <!-- MODAL 1: INLINE PORTFOLIO CUSTOMIZER                                  -->
-  <!-- ===================================================================== -->
-  <div id="editModal" class="fixed inset-0 z-50 hidden bg-[#14285D]/60 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-[#EFECE6] border-2 border-[#14285D] max-w-lg w-full p-6 sm:p-8 shadow-2xl font-mono-code">
-      <div class="flex items-center justify-between pb-4 border-b border-[#14285D]/20">
-        <h3 class="text-lg font-bold text-[#14285D] uppercase">✎ CUSTOMIZE PORTFOLIO TEXT</h3>
-        <button id="closeEditModalBtn" type="button" class="text-slate-600 hover:text-[#DF5A32] text-xl font-bold px-2">✕</button>
-      </div>
-
-      <form id="customizerForm" class="mt-5 space-y-4 text-xs">
-        <div>
-          <label for="inputHeroName" class="block font-bold text-[#14285D] uppercase mb-1">Header Pixel Name</label>
-          <input id="inputHeroName" type="text" value="PRANAY REDDY" class="w-full px-3 py-2 bg-white border border-[#14285D]/40 focus:border-[#DF5A32] focus:outline-none" />
-        </div>
-
-        <div>
-          <label for="inputFullName" class="block font-bold text-[#14285D] uppercase mb-1">About Section Name</label>
-          <input id="inputFullName" type="text" value="ABOUT" class="w-full px-3 py-2 bg-white border border-[#14285D]/40 focus:border-[#DF5A32] focus:outline-none" />
-        </div>
-
-        <div>
-          <label for="inputBio" class="block font-bold text-[#14285D] uppercase mb-1">About Bio Paragraph</label>
-          <textarea id="inputBio" rows="3" class="w-full px-3 py-2 bg-white border border-[#14285D]/40 focus:border-[#DF5A32] focus:outline-none">I'm Pranay, a full-stack and AI engineer in the making from Mumbai. I started with C++ and competitive programming, and that habit of breaking problems down is still how I build. Now I work across the stack: Java and Spring Boot on the backend, React on the front, and AI and IoT on the side, from CodePulse to a robot controlled over MQTT. I like projects where the code meets the real world.</textarea>
-        </div>
-
-        <div class="pt-3 flex justify-end gap-3">
-          <button type="button" id="cancelEditBtn" class="px-4 py-2 border border-[#14285D]/40 text-[#14285D] hover:bg-white">
-            CANCEL
-          </button>
-          <button type="submit" class="pixel-btn px-6 py-2.5 text-xs">
-            APPLY CHANGES
-          </button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- MODAL 2: CONTACT / MESSAGE MODAL                                      -->
+  <!-- MODAL 1: CONTACT / MESSAGE MODAL                                      -->
   <!-- ===================================================================== -->
   <div id="contactModal" class="fixed inset-0 z-50 hidden bg-[#14285D]/60 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-[#EFECE6] border-2 border-[#14285D] max-w-lg w-full p-6 sm:p-8 shadow-2xl font-mono-code">
@@ -1127,7 +1069,6 @@
 
       let gCols = 0;
       let gRows = 0;
-      let alwaysPacManMode = false; // If true, Pac-Man runs even while moving mouse
 
       const activeTrailCells = new Map();
       const clickRipples = [];
@@ -1205,8 +1146,6 @@
       if ('ResizeObserver' in window) { new ResizeObserver(resizeGlobalCanvas).observe(pixelBgEl); }
       resizeGlobalCanvas();
 
-      const coordDisplay = document.getElementById('cursorCoordDisplay');
-      const elevDisplay = document.getElementById('elevationDisplay');
       const pacmanStatusDot = document.getElementById('pacmanStatusDot');
       const pacmanStatusLabel = document.getElementById('pacmanStatusLabel');
       const aboutSectionEl = document.getElementById('about-section');
@@ -1328,9 +1267,7 @@
         pointer.lastMoveTime = performance.now();
 
         // While the cursor is moving, hide Pac-Man so it restarts fresh where the cursor stops
-        if (!alwaysPacManMode) {
-          bgPacMan.active = false;
-        }
+        bgPacMan.active = false;
 
         // Check distance to the male human character on the hero canvas
         if (humanState.pageCX !== undefined) {
@@ -1355,12 +1292,6 @@
         }
 
         stampCursorCells(e.pageX, e.pageY, pointer.inAboutSection);
-
-        if (coordDisplay) {
-          const gx = String(Math.max(0, pointer.gridX)).padStart(3, '0');
-          const gy = String(Math.max(0, pointer.gridY)).padStart(3, '0');
-          coordDisplay.textContent = `GRID [X: ${gx}, Y: ${gy}]`;
-        }
       });
 
       // Mouse events do not fire while the page scrolls under a still cursor, so keep the
@@ -1817,10 +1748,10 @@
         const r = avatarSlotEl.getBoundingClientRect();
         if (r.height < 120 || r.width < 120) return;
 
-        // Fit the portrait inside its slot (leave room for the telemetry pill on mobile)
+        // Fit the portrait inside its slot
         // aspect ratio matches the wider portrait canvas (580 x 520)
         const aspect = 580 / 520;
-        const fitH = window.innerWidth >= 768 ? r.height - 20 : r.height - 32;
+        const fitH = r.height - 20;
         const fitW = r.width;
         const rows = Math.max(30, Math.min(82, Math.floor(Math.min(fitH, fitW / aspect) / PIX)));
         if (portrait.rows !== rows) {
@@ -1973,7 +1904,7 @@
         gCtx.clearRect(0, bandTop, canvasW, bandBottom - bandTop);
 
         const idleMs = now - pointer.lastMoveTime;
-        const isCursorIdle = idleMs > 500 || alwaysPacManMode;
+        const isCursorIdle = idleMs > 500;
 
         // Spawn the small Pac-Man at the page tile where the cursor stopped
         if (isCursorIdle && !bgPacMan.active) {
@@ -1987,11 +1918,9 @@
         if (isCursorIdle) {
           pacmanStatusDot.style.backgroundColor = '#56B881';
           pacmanStatusLabel.textContent = 'IDLE MODE: SMALL PIXEL PAC-MAN STARTED AT CURSOR';
-          if (elevDisplay) elevDisplay.textContent = 'PAC-MAN: CHOMPING FROM CURSOR STOP';
         } else {
           pacmanStatusDot.style.backgroundColor = '#DF5A32';
           pacmanStatusLabel.textContent = 'CURSOR MOVING: STOP CURSOR TO SPAWN PAC-MAN HERE';
-          if (elevDisplay) elevDisplay.textContent = 'CURSOR TRAIL: ACTIVE';
         }
 
         // 1) Pac-Man steps exactly one background tile at a time, so he always sits on the grid
@@ -2125,42 +2054,13 @@
       resizeHeroCanvas();
 
       // The avatar is drawn on the page-wide background tiles (see drawAvatarOnBackground).
-      // This loop only advances the shimmer clock used by the header name and updates the status pill.
+      // This loop advances the shimmer clock used by the header name.
       function renderHeroCharacter() {
         waveTime += 0.015;
-        if (elevDisplay) {
-          if (humanState.isCursorOnHuman) {
-            elevDisplay.textContent = 'AVATAR: WAVING HI! 👋';
-          } else if (humanState.isCursorNearHuman) {
-            elevDisplay.textContent = 'NEAR AVATAR: HEART CURSOR ❤️';
-          }
-        }
         requestAnimationFrame(renderHeroCharacter);
       }
       requestAnimationFrame(renderHeroCharacter);
 
-      // Mode Toggle & Wave Reseed Controls
-      const modeToggleBtn = document.getElementById('modeToggleBtn');
-      const modeIcon = document.getElementById('modeIcon');
-      modeToggleBtn.addEventListener('click', () => {
-        alwaysPacManMode = !alwaysPacManMode;
-        modeIcon.innerHTML = alwaysPacManMode ? 'PAC<br>LOCK' : 'AUTO<br>PAC';
-        showToast(alwaysPacManMode ? 'Pac-Man locked ON (runs even while moving mouse!)' : 'Auto Mode: Pac-Man runs when mouse is idle');
-      });
-
-      function triggerReseed() {
-        seedOffset = Math.random() * 100;
-        spawnPacManAtCursor(pointer.gridX > 0 ? pointer.gridX : defaultSpawnCol(), pointer.gridY > 0 ? pointer.gridY : defaultSpawnRow());
-        clickRipples.push({
-          gx: (window.innerWidth * 0.5) / PIX,
-          gy: (window.scrollY + window.innerHeight * 0.35) / PIX,
-          radius: 1,
-          maxRadius: 64
-        });
-        showToast('Respawned Pixel Pac-Man & regenerated terrain!');
-      }
-
-      document.getElementById('reseedWaveBtn').addEventListener('click', triggerReseed);
       // Header name: drawn on the page's background tiles (see drawNameOnBackground).
       let currentHeaderName = 'PRANAY REDDY';
       const HEADER_GLYPHS = {
@@ -2697,36 +2597,9 @@
       requestAnimationFrame(renderFooterMarquee);
 
       // -------------------------------------------------------------------
-      // 10. CUSTOMIZER & CONTACT MODAL WIRING
+      // 10. CONTACT MODAL WIRING
       // -------------------------------------------------------------------
-      const editModal = document.getElementById('editModal');
       const contactModal = document.getElementById('contactModal');
-
-      document.getElementById('toggleEditModeBtn').addEventListener('click', () => {
-        editModal.classList.remove('hidden');
-      });
-      document.getElementById('closeEditModalBtn').addEventListener('click', () => {
-        editModal.classList.add('hidden');
-      });
-      document.getElementById('cancelEditBtn').addEventListener('click', () => {
-        editModal.classList.add('hidden');
-      });
-
-      document.getElementById('customizerForm').addEventListener('submit', (e) => {
-        e.preventDefault();
-        const heroName = document.getElementById('inputHeroName').value.trim() || 'PRANAY REDDY';
-        const fullName = document.getElementById('inputFullName').value.trim() || 'PRANAY REDDY';
-        const bio = document.getElementById('inputBio').value.trim();
-
-        currentHeaderName = heroName;
-        headerBitmap = buildHeaderBitmap(currentHeaderName);
-        document.getElementById('heroNameDisplay').textContent = heroName;
-        document.getElementById('aboutTitleHighlight').textContent = fullName;
-        if (bio) document.getElementById('aboutBioText').textContent = bio;
-
-        editModal.classList.add('hidden');
-        showToast('Portfolio updated!');
-      });
       document.getElementById('footerHireBtn').addEventListener('click', () => {
         contactModal.classList.remove('hidden');
       });
